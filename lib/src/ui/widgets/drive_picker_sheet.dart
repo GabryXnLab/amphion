@@ -8,7 +8,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../drive/drive_auth.dart';
 import '../../drive/drive_client.dart';
 import '../../drive/drive_models.dart';
-import '../theme.dart';
 import 'kit.dart';
 
 /// Esito confermato dalla selezione di una cartella su Google Drive.

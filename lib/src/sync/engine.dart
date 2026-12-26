@@ -633,7 +633,8 @@ class SyncEngine {
                 }
                 if (preStat.isUnknown || preStat.value == null) {
                   throw LocalFsException(
-                    preStat.error ?? 'Impossibile leggere ${action.relativePath}',
+                    preStat.error?.toString() ??
+                        'Impossibile leggere ${action.relativePath}',
                   );
                 }
 

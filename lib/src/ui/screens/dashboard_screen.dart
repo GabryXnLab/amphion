@@ -9,8 +9,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/models.dart';
 import '../../sync/providers.dart';
 import '../theme.dart';
-import '../widgets/charts.dart';
-import '../widgets/kit.dart';
 
 /// Cruscotto sintetico dello stato di sincronizzazione.
 class DashboardScreen extends ConsumerWidget {

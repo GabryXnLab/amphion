@@ -7,7 +7,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/models.dart';
 import '../theme.dart';
-import 'kit.dart';
 
 /// Card interattiva per una [SyncPairConfig].
 ///

@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:metron_core/metron_core.dart';
 
 import '../core/models.dart';
 import '../sync/providers.dart';
@@ -12,7 +13,6 @@ import 'screens/dashboard_screen.dart';
 import 'screens/pairs_screen.dart';
 import 'screens/settings_screen.dart';
 import 'theme.dart';
-import 'widgets/kit.dart';
 
 /// Navigazione radice a 4 tab: Home, Coppie, Attività e Impostazioni.
 class AppShell extends ConsumerStatefulWidget {
@@ -86,7 +86,9 @@ class _AppShellState extends ConsumerState<AppShell> {
                 ? Badge(
                     label: Text('$openConflictsCount'),
                     backgroundColor: context.tokens.warning,
-                    textColor: Colors.black,
+                    textColor: Color(
+                      pickContrastingColor(context.tokens.warning.toARGB32()),
+                    ),
                     child: const Icon(LucideIcons.activity, size: 20),
                   )
                 : const Icon(LucideIcons.activity, size: 20),

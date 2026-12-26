@@ -13,7 +13,6 @@ import '../../core/path_utils.dart';
 import '../../sync/providers.dart';
 import '../theme.dart';
 import '../widgets/drive_picker_sheet.dart';
-import '../widgets/kit.dart';
 
 /// Editor per creare o modificare una [SyncPairConfig].
 class PairEditorScreen extends ConsumerStatefulWidget {
