@@ -135,6 +135,9 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
   }
 
   Future<void> _pickLocalFolder() async {
+    // LocalFs usa percorsi filesystem dart:io (con MANAGE_EXTERNAL_STORAGE),
+    // non URI content:// di pickDirectory().
+    // ignore: deprecated_member_use
     final selected = await FilePicker.getDirectoryPath(
       dialogTitle: 'Scegli cartella locale',
     );
