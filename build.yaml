@@ -1,0 +1,8 @@
+# Le date vanno salvate come testo ISO-8601 UTC per non perdere i millisecondi
+# e non sfalsare i confronti/raggruppamenti con il fuso orario locale.
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          store_date_time_values_as_text: true

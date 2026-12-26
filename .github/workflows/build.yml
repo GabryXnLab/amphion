@@ -1,0 +1,80 @@
+name: Build
+
+run-name: Build · ${{ github.ref_name }}
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      TELEGRAM_BOT_TOKEN:
+        required: false
+      TELEGRAM_CHAT_ID:
+        required: false
+      GOOGLE_SERVICES_JSON:
+        required: false
+      ANDROID_KEYSTORE:
+        required: false
+      ANDROID_KEYSTORE_PASSWORD:
+        required: false
+      ANDROID_KEY_ALIAS:
+        required: false
+      ANDROID_KEY_PASSWORD:
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-per-abi:
+    name: APK per architettura
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    uses: GabryXnLab/flutter-ci/.github/workflows/flutter-build.yml@main
+    with:
+      app_name: ponte
+      runner: github
+      flutter_version: '3.47.4'
+      platform: android
+      build_mode: release
+      target_platform: android-arm,android-arm64,android-x64
+      split_per_abi: true
+      run_analyze: false
+      run_tests: false
+      telegram_topic_id: '6'
+    secrets:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+  android-universal:
+    name: APK universale
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    uses: GabryXnLab/flutter-ci/.github/workflows/flutter-build.yml@main
+    with:
+      app_name: ponte
+      runner: github
+      flutter_version: '3.47.4'
+      platform: android
+      build_mode: release
+      target_platform: android-arm,android-arm64,android-x64
+      split_per_abi: false
+      run_analyze: false
+      run_tests: false
+      telegram_topic_id: '6'
+    secrets:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
