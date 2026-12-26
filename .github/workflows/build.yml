@@ -37,8 +37,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  android-per-abi:
-    name: APK per architettura
+  # Per ora si compila e si invia su Telegram solo arm64-v8a;
+  # multi-ABI e APK universale si aggiungeranno quando l'app sarà diffusa.
+  android-arm64:
+    name: APK arm64-v8a
     if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     uses: GabryXnLab/flutter-ci/.github/workflows/flutter-build.yml@main
     with:
@@ -47,35 +49,7 @@ jobs:
       flutter_version: '3.47.4'
       platform: android
       build_mode: release
-      target_platform: android-arm,android-arm64,android-x64
-      split_per_abi: true
-      run_analyze: false
-      run_tests: false
-      telegram_topic_id: '6'
-    secrets:
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-      ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
-      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      DART_DEFINES: >-
-        ${{ secrets.BACKEND_URL != '' && format('BACKEND_URL={0}', secrets.BACKEND_URL) || '' }}
-        ${{ secrets.BACKEND_ANON_KEY != '' && format('BACKEND_ANON_KEY={0}', secrets.BACKEND_ANON_KEY) || '' }}
-        ${{ secrets.GOOGLE_SERVER_CLIENT_ID != '' && format('GOOGLE_SERVER_CLIENT_ID={0}', secrets.GOOGLE_SERVER_CLIENT_ID) || '' }}
-
-  android-universal:
-    name: APK universale
-    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
-    uses: GabryXnLab/flutter-ci/.github/workflows/flutter-build.yml@main
-    with:
-      app_name: amphion
-      runner: github
-      flutter_version: '3.47.4'
-      platform: android
-      build_mode: release
-      target_platform: android-arm,android-arm64,android-x64
+      target_platform: android-arm64
       split_per_abi: false
       run_analyze: false
       run_tests: false
