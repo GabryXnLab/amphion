@@ -37,6 +37,10 @@ class DriveAuth {
   String _cacheKey(String email, String scope) =>
       '${email.trim().toLowerCase()}|$scope';
 
+  /// Garantisce che `GoogleSignIn.instance` sia inizializzato una sola volta
+  /// con il `serverClientId` configurato.
+  Future<void> ensureInitialized() => _ensureInitialized();
+
   Future<void> _ensureInitialized() async {
     if (_initialized) return;
     await GoogleSignIn.instance.initialize(serverClientId: _serverClientId);
@@ -57,6 +61,13 @@ class DriveAuth {
       if (error.code == GoogleSignInExceptionCode.canceled) {
         throw const DriveAuthRequiredException(
           'Accesso Google annullato dall\'utente',
+        );
+      }
+      if (error.code == GoogleSignInExceptionCode.clientConfigurationError) {
+        throw const DriveException(
+          'Google Sign-In non configurato in questa build '
+          '(manca google-services.json o GOOGLE_SERVER_CLIENT_ID).',
+          reason: 'clientConfigurationError',
         );
       }
       throw DriveException(

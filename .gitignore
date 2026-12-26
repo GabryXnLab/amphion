@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Segreti e chiavi Android locali
+/android/app/google-services.json
+/android/key.properties
+*.jks
+*.keystore

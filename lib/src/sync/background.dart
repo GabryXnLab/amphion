@@ -148,7 +148,10 @@ Future<void> runBackgroundSyncEntrypoint() async {
   try {
     final supportDir = await getApplicationSupportDirectory();
     final lock = SyncLock(Directory(p.join(supportDir.path, 'locks')));
-    final auth = DriveAuth();
+    const serverClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+    final auth = DriveAuth(
+      serverClientId: serverClientId.isEmpty ? null : serverClientId,
+    );
 
     final engine = SyncEngine(
       db: db,

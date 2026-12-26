@@ -163,10 +163,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
   Future<void> _hestiaSignInWithGoogle() async {
     setState(() => _hestiaBusy = true);
     try {
-      const serverClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
-      await GoogleSignIn.instance.initialize(
-        serverClientId: serverClientId.isEmpty ? null : serverClientId,
-      );
+      await ref.read(driveAuthProvider).ensureInitialized();
       final account = await GoogleSignIn.instance.authenticate();
       final idToken = account.authentication.idToken;
       if (idToken == null || idToken.isEmpty) {
@@ -740,33 +737,43 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                   color: tokens.muted,
                 ),
               ),
-              KTile(
-                icon: LucideIcons.cloudUpload,
-                tint: context.colors.primary,
-                title: 'Salva routine su Hestia',
-                subtitle:
-                    'Carica le coppie locali associate a questo dispositivo (senza segreti).',
-                onTap: _cloudBusy || !hestiaConfig.isConfigured
-                    ? null
-                    : _saveRoutinesToCloud,
-                trailing: Icon(
-                  LucideIcons.chevronRight,
-                  size: 17,
-                  color: tokens.muted,
+              Opacity(
+                opacity: hestiaConfig.isConfigured ? 1 : 0.5,
+                child: KTile(
+                  icon: LucideIcons.cloudUpload,
+                  tint: hestiaConfig.isConfigured
+                      ? context.colors.primary
+                      : tokens.muted,
+                  title: 'Salva routine su Hestia',
+                  subtitle: hestiaConfig.isConfigured
+                      ? 'Carica le coppie locali associate a questo dispositivo (senza segreti).'
+                      : 'Richiede Hestia configurato in questa build.',
+                  onTap: _cloudBusy || !hestiaConfig.isConfigured
+                      ? null
+                      : _saveRoutinesToCloud,
+                  trailing: Icon(
+                    LucideIcons.chevronRight,
+                    size: 17,
+                    color: tokens.muted,
+                  ),
                 ),
               ),
-              KTile(
-                icon: LucideIcons.cloudDownload,
-                title: 'Recupera da un dispositivo',
-                subtitle:
-                    'Scegli un dispositivo salvato sul tuo account Hestia.',
-                onTap: _cloudBusy || !hestiaConfig.isConfigured
-                    ? null
-                    : _openCloudRestoreSheet,
-                trailing: Icon(
-                  LucideIcons.chevronRight,
-                  size: 17,
-                  color: tokens.muted,
+              Opacity(
+                opacity: hestiaConfig.isConfigured ? 1 : 0.5,
+                child: KTile(
+                  icon: LucideIcons.cloudDownload,
+                  title: 'Recupera da un dispositivo',
+                  subtitle: hestiaConfig.isConfigured
+                      ? 'Scegli un dispositivo salvato sul tuo account Hestia.'
+                      : 'Richiede Hestia configurato in questa build.',
+                  onTap: _cloudBusy || !hestiaConfig.isConfigured
+                      ? null
+                      : _openCloudRestoreSheet,
+                  trailing: Icon(
+                    LucideIcons.chevronRight,
+                    size: 17,
+                    color: tokens.muted,
+                  ),
                 ),
               ),
             ],
