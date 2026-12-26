@@ -1,4 +1,4 @@
-/// Schermata Home di Ponte con metriche rapide, calendario e ultime esecuzioni.
+/// Schermata Home di Amphion con metriche rapide, calendario e ultime esecuzioni.
 library;
 
 import 'package:flutter/material.dart';
@@ -68,7 +68,7 @@ class DashboardScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ponte'),
+        title: const Text('Amphion'),
         actions: [
           if (activeSync.isRunning)
             Padding(
@@ -120,11 +120,60 @@ class DashboardScreen extends ConsumerWidget {
                         activeSync.lastError!,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: PonteType.body(
+                        style: AmphionType.body(
                           12.5,
                           color: context.tokens.danger,
                         ),
                       ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+          if (pairs.isEmpty) ...[
+            Entrance(
+              index: 0,
+              child: KCard(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          LucideIcons.cloudDownload,
+                          size: 19,
+                          color: context.colors.primary,
+                        ),
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: Text(
+                            'Inizia su questo dispositivo',
+                            style: AmphionType.title(15, weight: 700),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Recupera le tue routine salvate su Hestia oppure scegli subito una cartella Drive da sincronizzare.',
+                      style: AmphionType.body(12.5, color: context.tokens.muted),
+                    ),
+                    const SizedBox(height: 14),
+                    KButton(
+                      label: 'Accedi con Hestia / Recupera routine',
+                      icon: LucideIcons.logIn,
+                      expand: true,
+                      onPressed: onOpenSettings,
+                    ),
+                    const SizedBox(height: 8),
+                    KGhostButton(
+                      label: 'Scegli cartella Drive',
+                      icon: LucideIcons.folderSync,
+                      expand: true,
+                      onPressed: onOpenPairs,
                     ),
                   ],
                 ),
@@ -205,12 +254,12 @@ class DashboardScreen extends ConsumerWidget {
                 children: [
                   Text(
                     'Attività recente',
-                    style: PonteType.title(15, weight: 700),
+                    style: AmphionType.title(15, weight: 700),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     'File sincronizzati negli ultimi 90 giorni',
-                    style: PonteType.body(12, color: context.tokens.muted),
+                    style: AmphionType.body(12, color: context.tokens.muted),
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
@@ -309,14 +358,14 @@ class _ReauthBanner extends StatelessWidget {
               children: [
                 Text(
                   'Accesso Google scaduto',
-                  style: PonteType.title(14, weight: 700, color: warning),
+                  style: AmphionType.title(14, weight: 700, color: warning),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   message,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: PonteType.body(12.5, color: context.colors.onSurface),
+                  style: AmphionType.body(12.5, color: context.colors.onSurface),
                 ),
               ],
             ),

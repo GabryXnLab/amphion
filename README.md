@@ -1,4 +1,4 @@
-# Ponte
+# Amphion
 
 App Flutter/Dart per la sincronizzazione bidirezionale **dispositivo ↔ Google Drive**, ispirata alle funzionalità di DriveSync / FolderSync e al design system di **Kagami** (font `Figtree`, `lucide_icons_flutter`, Material 3 scuro/chiaro).
 
@@ -10,8 +10,8 @@ App Flutter/Dart per la sincronizzazione bidirezionale **dispositivo ↔ Google 
   - scansione radice a 3 stati (`present` / `absent` / `unknown`);
   - file filtrati/esclusi (`.nomedia`, pattern glob/regex, nascosti, dimensione) marcati `excluded`, mai eliminati;
   - kill switch automatico sulle cancellazioni massive;
-  - cestino locale `.ponte-trash/` (con `.nomedia` interno) e cestino remoto `trashed = true` con verifica `canTrash`/`ownedByMe`;
-  - esclusione hard-coded di `.ponte-*` indipendentemente dai filtri;
+  - cestino locale `.amphion-trash/` (con `.nomedia` interno) e cestino remoto `trashed = true` con verifica `canTrash`/`ownedByMe`;
+  - esclusione hard-coded di `.amphion-*` indipendentemente dai filtri;
   - ri-verifica race-safe prima di eliminare in `uploadThenDelete` / `downloadThenDelete`;
   - anteprima **dry-run** completa e opzione **Assume identical** al primo avvio.
 - **Strategie conflitto**: `keepBoth` (default sicuro), `keepNewest`, `keepLargest`, `skip`, `ask` (risoluzione manuale dalla tab Attività).

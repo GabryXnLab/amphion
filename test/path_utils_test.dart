@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ponte/src/core/path_utils.dart';
+import 'package:amphion/src/core/path_utils.dart';
 
 void main() {
   group('normalizeNfc', () {
@@ -42,24 +42,24 @@ void main() {
     });
   });
 
-  group('isReservedPontePath', () {
-    test('riconosce .ponte-trash, .ponte-sync.lock e prefissi .ponte-*', () {
-      expect(isReservedPontePath('.ponte-trash'), isTrue);
-      expect(isReservedPontePath('.ponte-trash/2026-01-01/a.jpg'), isTrue);
-      expect(isReservedPontePath('.ponte-sync.lock'), isTrue);
-      expect(isReservedPontePath('.ponte-meta.json'), isTrue);
+  group('isReservedAmphionPath', () {
+    test('riconosce .amphion-trash, .amphion-sync.lock e prefissi .amphion-*', () {
+      expect(isReservedAmphionPath('.amphion-trash'), isTrue);
+      expect(isReservedAmphionPath('.amphion-trash/2026-01-01/a.jpg'), isTrue);
+      expect(isReservedAmphionPath('.amphion-sync.lock'), isTrue);
+      expect(isReservedAmphionPath('.amphion-meta.json'), isTrue);
     });
 
-    test('riconosce segmenti .ponte-* annidati in sottocartelle', () {
-      expect(isReservedPontePath('backup/dati/.ponte-trash/vecchio.bin'), isTrue);
-      expect(isReservedPontePath('a/b/.ponte-sync.lock'), isTrue);
+    test('riconosce segmenti .amphion-* annidati in sottocartelle', () {
+      expect(isReservedAmphionPath('backup/dati/.amphion-trash/vecchio.bin'), isTrue);
+      expect(isReservedAmphionPath('a/b/.amphion-sync.lock'), isTrue);
     });
 
     test('non segnala falsi positivi per nomi simili ma non riservati', () {
-      expect(isReservedPontePath('ponte-trash/file.txt'), isFalse);
-      expect(isReservedPontePath('.hidden/file.txt'), isFalse);
-      expect(isReservedPontePath('note/.ponte'), isFalse);
-      expect(isReservedPontePath(''), isFalse);
+      expect(isReservedAmphionPath('amphion-trash/file.txt'), isFalse);
+      expect(isReservedAmphionPath('.hidden/file.txt'), isFalse);
+      expect(isReservedAmphionPath('note/.amphion'), isFalse);
+      expect(isReservedAmphionPath(''), isFalse);
     });
   });
 

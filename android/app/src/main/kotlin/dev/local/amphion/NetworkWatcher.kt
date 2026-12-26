@@ -1,4 +1,4 @@
-package dev.local.ponte
+package dev.local.amphion
 
 import android.content.Context
 import android.net.ConnectivityManager
@@ -33,7 +33,7 @@ class NetworkWatcher(messenger: BinaryMessenger, private val context: Context) :
     }
 
     companion object {
-        const val CHANNEL = "ponte/network"
+        const val CHANNEL = "amphion/network"
 
         fun currentNetworkType(context: Context): String {
             return try {

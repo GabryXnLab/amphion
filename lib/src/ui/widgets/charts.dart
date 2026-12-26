@@ -66,21 +66,21 @@ class StatTile extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(value, style: PonteType.figure(25)),
+            child: Text(value, style: AmphionType.figure(25)),
           ),
           const SizedBox(height: 4),
           Text(
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: PonteType.label(size: 12, color: muted),
+            style: AmphionType.label(size: 12, color: muted),
           ),
           if (hint != null)
             Text(
               hint!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: PonteType.label(size: 11, color: muted),
+              style: AmphionType.label(size: 11, color: muted),
             ),
         ],
       ),
@@ -124,12 +124,12 @@ class ChartCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: PonteType.title(15, weight: 700)),
+                        Text(title, style: AmphionType.title(15, weight: 700)),
                         if (subtitle != null) ...[
                           const SizedBox(height: 3),
                           Text(
                             subtitle!,
-                            style: PonteType.body(
+                            style: AmphionType.body(
                               12,
                               color: context.tokens.muted,
                             ),
@@ -176,9 +176,9 @@ class ChartLegend extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              Text(label, style: PonteType.label(size: 12)),
+              Text(label, style: AmphionType.label(size: 12)),
               const SizedBox(width: 4),
-              Text(value, style: PonteType.figure(12, color: muted)),
+              Text(value, style: AmphionType.figure(12, color: muted)),
             ],
           ),
       ],

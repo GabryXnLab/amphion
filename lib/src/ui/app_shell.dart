@@ -149,14 +149,14 @@ class _ActiveSyncBanner extends StatelessWidget {
                         title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: PonteType.title(13.5, weight: 700),
+                        style: AmphionType.title(13.5, weight: 700),
                       ),
                       if (detail.isNotEmpty)
                         Text(
                           detail,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: PonteType.body(11.5, color: tokens.muted),
+                          style: AmphionType.body(11.5, color: tokens.muted),
                         ),
                     ],
                   ),
@@ -165,7 +165,7 @@ class _ActiveSyncBanner extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     '$done/$total',
-                    style: PonteType.figure(12, color: tokens.muted),
+                    style: AmphionType.figure(12, color: tokens.muted),
                   ),
                 ],
                 TextButton(

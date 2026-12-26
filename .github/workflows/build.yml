@@ -36,7 +36,7 @@ jobs:
     if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     uses: GabryXnLab/flutter-ci/.github/workflows/flutter-build.yml@main
     with:
-      app_name: ponte
+      app_name: amphion
       runner: github
       flutter_version: '3.47.4'
       platform: android
@@ -60,7 +60,7 @@ jobs:
     if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     uses: GabryXnLab/flutter-ci/.github/workflows/flutter-build.yml@main
     with:
-      app_name: ponte
+      app_name: amphion
       runner: github
       flutter_version: '3.47.4'
       platform: android

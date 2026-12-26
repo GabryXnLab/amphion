@@ -1,4 +1,4 @@
-/// Entrypoint principale e di background di Ponte.
+/// Entrypoint principale e di background di Amphion.
 library;
 
 import 'package:dynamic_color/dynamic_color.dart';
@@ -20,14 +20,14 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
     const ProviderScope(
-      child: PonteApp(),
+      child: AmphionApp(),
     ),
   );
 }
 
 /// Applicazione radice configurata con Material 3, Figtree e colori dinamici.
-class PonteApp extends ConsumerWidget {
-  const PonteApp({super.key});
+class AmphionApp extends ConsumerWidget {
+  const AmphionApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -37,11 +37,11 @@ class PonteApp extends ConsumerWidget {
       builder: (lightDynamic, darkDynamic) {
         final seed = lightDynamic?.primary;
         return MaterialApp(
-          title: 'Ponte',
+          title: 'Amphion',
           debugShowCheckedModeBanner: false,
           themeMode: themeMode,
-          theme: ponteTheme(Brightness.light, seed),
-          darkTheme: ponteTheme(Brightness.dark, seed),
+          theme: amphionTheme(Brightness.light, seed),
+          darkTheme: amphionTheme(Brightness.dark, seed),
           home: const AppShell(),
         );
       },

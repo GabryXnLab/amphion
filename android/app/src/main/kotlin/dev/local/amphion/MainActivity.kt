@@ -1,11 +1,11 @@
-package dev.local.ponte
+package dev.local.amphion
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * Activity principale di Ponte: collega i canali piattaforma per
+ * Activity principale di Amphion: collega i canali piattaforma per
  * pianificazione sync in background, progresso/annullamento e stato di rete.
  */
 class MainActivity : FlutterActivity() {

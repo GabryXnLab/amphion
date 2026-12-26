@@ -124,7 +124,7 @@ class SyncLogs extends Table {
   DateTimeColumn get createdAt => dateTime()();
 }
 
-/// Database SQLite principale di Ponte, condiviso tra UI e isolate di background.
+/// Database SQLite principale di Amphion, condiviso tra UI e isolate di background.
 @DriftDatabase(
   tables: [
     DriveAccounts,
@@ -135,12 +135,12 @@ class SyncLogs extends Table {
     SyncLogs,
   ],
 )
-class PonteDatabase extends _$PonteDatabase {
-  PonteDatabase([QueryExecutor? executor])
+class AmphionDatabase extends _$AmphionDatabase {
+  AmphionDatabase([QueryExecutor? executor])
       : super(executor ?? _openConnection());
 
   /// Costruttore di comodo per test in-memory (es. `NativeDatabase.memory()`).
-  PonteDatabase.forTesting(super.executor);
+  AmphionDatabase.forTesting(super.executor);
 
   @override
   int get schemaVersion => 1;
@@ -155,7 +155,7 @@ class PonteDatabase extends _$PonteDatabase {
       );
 
   static QueryExecutor _openConnection() => driftDatabase(
-        name: 'ponte',
+        name: 'amphion',
         native: DriftNativeOptions(
           shareAcrossIsolates: true,
           setup: (db) {

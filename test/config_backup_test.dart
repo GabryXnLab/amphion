@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ponte/src/core/models.dart';
-import 'package:ponte/src/data/config_backup.dart';
+import 'package:amphion/src/core/models.dart';
+import 'package:amphion/src/data/config_backup.dart';
 
 void main() {
   final createdAt = DateTime.utc(2026, 12, 1, 8, 30, 0);
@@ -50,7 +50,7 @@ void main() {
 
       expect(raw, isNot(contains('secret-page-token-999')));
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
-      expect(decoded['format'], equals('ponte-pairs-backup'));
+      expect(decoded['format'], equals('amphion-pairs-backup'));
       expect(decoded['version'], equals(1));
 
       final pairs = decoded['pairs'] as List<dynamic>;

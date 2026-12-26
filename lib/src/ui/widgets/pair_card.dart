@@ -74,7 +74,7 @@ class PairCard extends StatelessWidget {
                         pair.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: PonteType.title(16, weight: 700),
+                        style: AmphionType.title(16, weight: 700),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -83,7 +83,7 @@ class PairCard extends StatelessWidget {
                             : pair.accountEmail,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: PonteType.body(12.5, color: tokens.muted),
+                        style: AmphionType.body(12.5, color: tokens.muted),
                       ),
                     ],
                   ),
@@ -145,7 +145,7 @@ class PairCard extends StatelessWidget {
                     const SizedBox(width: 5),
                     Text(
                       _lastSyncText(pair, statusInfo.label),
-                      style: PonteType.label(
+                      style: AmphionType.label(
                         size: 11.5,
                         color: statusInfo.color,
                       ),
@@ -160,7 +160,7 @@ class PairCard extends StatelessWidget {
                 pair.lastError!,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: PonteType.body(12, color: tokens.danger),
+                style: AmphionType.body(12, color: tokens.danger),
               ),
             ],
             const SizedBox(height: 13),
@@ -211,7 +211,7 @@ class PairCard extends StatelessWidget {
 
   static ({String label, IconData icon, Color color}) _statusPresentation(
     SyncRunStatus? status,
-    PonteTokens tokens,
+    AmphionTokens tokens,
   ) =>
       switch (status) {
         SyncRunStatus.running => (
@@ -273,7 +273,7 @@ class _PathLine extends StatelessWidget {
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: PonteType.body(12.5, color: color),
+              style: AmphionType.body(12.5, color: color),
             ),
           ),
         ],

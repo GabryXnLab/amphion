@@ -261,7 +261,7 @@ Future<bool?> _showDryRunSummarySheet(
   final deleteCount = plan.deletionsLocal.length + plan.deletionsRemote.length;
   final previewActions = plan.actions.take(25).toList();
 
-  return showPonteSheet<bool>(
+  return showAmphionSheet<bool>(
     context,
     title: 'Anteprima · ${pair.name}',
     scrollable: true,
@@ -292,7 +292,7 @@ Future<bool?> _showDryRunSummarySheet(
                         Expanded(
                           child: Text(
                             'Kill switch attivo',
-                            style: PonteType.title(
+                            style: AmphionType.title(
                               14.5,
                               weight: 700,
                               color: tokens.warning,
@@ -305,7 +305,7 @@ Future<bool?> _showDryRunSummarySheet(
                     Text(
                       plan.killSwitchReason ??
                           'Le eliminazioni previste superano la soglia di sicurezza configurata.',
-                      style: PonteType.body(12.5),
+                      style: AmphionType.body(12.5),
                     ),
                   ],
                 ),
@@ -358,7 +358,7 @@ Future<bool?> _showDryRunSummarySheet(
                         padding: const EdgeInsets.symmetric(vertical: 3),
                         child: Text(
                           '• $warning',
-                          style: PonteType.body(12, color: tokens.warning),
+                          style: AmphionType.body(12, color: tokens.warning),
                         ),
                       ),
                   ],
@@ -397,7 +397,7 @@ Future<bool?> _showDryRunSummarySheet(
                   padding: const EdgeInsets.only(top: 8, left: 4),
                   child: Text(
                     'Altri ${plan.actions.length - previewActions.length} elementi non mostrati…',
-                    style: PonteType.body(12, color: tokens.muted),
+                    style: AmphionType.body(12, color: tokens.muted),
                   ),
                 ),
             ],
@@ -438,7 +438,7 @@ IconData _actionIcon(SyncActionType type) => switch (type) {
       SyncActionType.skip => LucideIcons.skipForward,
     };
 
-Color _actionColor(SyncActionType type, PonteTokens tokens) => switch (type) {
+Color _actionColor(SyncActionType type, AmphionTokens tokens) => switch (type) {
       SyncActionType.upload => tokens.info,
       SyncActionType.download => tokens.success,
       SyncActionType.deleteLocal ||

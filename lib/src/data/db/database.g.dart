@@ -4336,9 +4336,9 @@ class SyncLogsCompanion extends UpdateCompanion<SyncLog> {
   }
 }
 
-abstract class _$PonteDatabase extends GeneratedDatabase {
-  _$PonteDatabase(QueryExecutor e) : super(e);
-  $PonteDatabaseManager get managers => $PonteDatabaseManager(this);
+abstract class _$AmphionDatabase extends GeneratedDatabase {
+  _$AmphionDatabase(QueryExecutor e) : super(e);
+  $AmphionDatabaseManager get managers => $AmphionDatabaseManager(this);
   late final $DriveAccountsTable driveAccounts = $DriveAccountsTable(this);
   late final $SyncPairsTable syncPairs = $SyncPairsTable(this);
   late final $SyncEntriesTable syncEntries = $SyncEntriesTable(this);
@@ -4427,7 +4427,7 @@ typedef $$DriveAccountsTableUpdateCompanionBuilder =
     });
 
 final class $$DriveAccountsTableReferences
-    extends BaseReferences<_$PonteDatabase, $DriveAccountsTable, DriveAccount> {
+    extends BaseReferences<_$AmphionDatabase, $DriveAccountsTable, DriveAccount> {
   $$DriveAccountsTableReferences(
     super.$_db,
     super.$_table,
@@ -4435,7 +4435,7 @@ final class $$DriveAccountsTableReferences
   );
 
   static MultiTypedResultKey<$SyncPairsTable, List<SyncPair>>
-  _syncPairsRefsTable(_$PonteDatabase db) => MultiTypedResultKey.fromTable(
+  _syncPairsRefsTable(_$AmphionDatabase db) => MultiTypedResultKey.fromTable(
     db.syncPairs,
     aliasName: 'drive_accounts__id__sync_pairs__account_id',
   );
@@ -4454,7 +4454,7 @@ final class $$DriveAccountsTableReferences
 }
 
 class $$DriveAccountsTableFilterComposer
-    extends Composer<_$PonteDatabase, $DriveAccountsTable> {
+    extends Composer<_$AmphionDatabase, $DriveAccountsTable> {
   $$DriveAccountsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4519,7 +4519,7 @@ class $$DriveAccountsTableFilterComposer
 }
 
 class $$DriveAccountsTableOrderingComposer
-    extends Composer<_$PonteDatabase, $DriveAccountsTable> {
+    extends Composer<_$AmphionDatabase, $DriveAccountsTable> {
   $$DriveAccountsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4559,7 +4559,7 @@ class $$DriveAccountsTableOrderingComposer
 }
 
 class $$DriveAccountsTableAnnotationComposer
-    extends Composer<_$PonteDatabase, $DriveAccountsTable> {
+    extends Composer<_$AmphionDatabase, $DriveAccountsTable> {
   $$DriveAccountsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -4618,7 +4618,7 @@ class $$DriveAccountsTableAnnotationComposer
 class $$DriveAccountsTableTableManager
     extends
         RootTableManager<
-          _$PonteDatabase,
+          _$AmphionDatabase,
           $DriveAccountsTable,
           DriveAccount,
           $$DriveAccountsTableFilterComposer,
@@ -4631,7 +4631,7 @@ class $$DriveAccountsTableTableManager
           PrefetchHooks Function({bool syncPairsRefs})
         > {
   $$DriveAccountsTableTableManager(
-    _$PonteDatabase db,
+    _$AmphionDatabase db,
     $DriveAccountsTable table,
   ) : super(
         TableManagerState(
@@ -4724,7 +4724,7 @@ class $$DriveAccountsTableTableManager
 
 typedef $$DriveAccountsTableProcessedTableManager =
     ProcessedTableManager<
-      _$PonteDatabase,
+      _$AmphionDatabase,
       $DriveAccountsTable,
       DriveAccount,
       $$DriveAccountsTableFilterComposer,
@@ -4778,10 +4778,10 @@ typedef $$SyncPairsTableUpdateCompanionBuilder = SyncPairsCompanion Function({
 });
 
 final class $$SyncPairsTableReferences
-    extends BaseReferences<_$PonteDatabase, $SyncPairsTable, SyncPair> {
+    extends BaseReferences<_$AmphionDatabase, $SyncPairsTable, SyncPair> {
   $$SyncPairsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $DriveAccountsTable _accountIdTable(_$PonteDatabase db) => db
+  static $DriveAccountsTable _accountIdTable(_$AmphionDatabase db) => db
       .driveAccounts
       .createAlias('sync_pairs__account_id__drive_accounts__id');
 
@@ -4800,7 +4800,7 @@ final class $$SyncPairsTableReferences
   }
 
   static MultiTypedResultKey<$SyncEntriesTable, List<SyncEntry>>
-  _syncEntriesRefsTable(_$PonteDatabase db) => MultiTypedResultKey.fromTable(
+  _syncEntriesRefsTable(_$AmphionDatabase db) => MultiTypedResultKey.fromTable(
     db.syncEntries,
     aliasName: 'sync_pairs__id__sync_entries__pair_id',
   );
@@ -4818,7 +4818,7 @@ final class $$SyncPairsTableReferences
   }
 
   static MultiTypedResultKey<$SyncConflictsTable, List<SyncConflict>>
-  _syncConflictsRefsTable(_$PonteDatabase db) => MultiTypedResultKey.fromTable(
+  _syncConflictsRefsTable(_$AmphionDatabase db) => MultiTypedResultKey.fromTable(
     db.syncConflicts,
     aliasName: 'sync_pairs__id__sync_conflicts__pair_id',
   );
@@ -4836,7 +4836,7 @@ final class $$SyncPairsTableReferences
   }
 
   static MultiTypedResultKey<$SyncRunsTable, List<SyncRun>> _syncRunsRefsTable(
-    _$PonteDatabase db,
+    _$AmphionDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.syncRuns,
     aliasName: 'sync_pairs__id__sync_runs__pair_id',
@@ -4856,7 +4856,7 @@ final class $$SyncPairsTableReferences
 }
 
 class $$SyncPairsTableFilterComposer
-    extends Composer<_$PonteDatabase, $SyncPairsTable> {
+    extends Composer<_$AmphionDatabase, $SyncPairsTable> {
   $$SyncPairsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -5044,7 +5044,7 @@ class $$SyncPairsTableFilterComposer
 }
 
 class $$SyncPairsTableOrderingComposer
-    extends Composer<_$PonteDatabase, $SyncPairsTable> {
+    extends Composer<_$AmphionDatabase, $SyncPairsTable> {
   $$SyncPairsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -5157,7 +5157,7 @@ class $$SyncPairsTableOrderingComposer
 }
 
 class $$SyncPairsTableAnnotationComposer
-    extends Composer<_$PonteDatabase, $SyncPairsTable> {
+    extends Composer<_$AmphionDatabase, $SyncPairsTable> {
   $$SyncPairsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -5331,7 +5331,7 @@ class $$SyncPairsTableAnnotationComposer
 class $$SyncPairsTableTableManager
     extends
         RootTableManager<
-          _$PonteDatabase,
+          _$AmphionDatabase,
           $SyncPairsTable,
           SyncPair,
           $$SyncPairsTableFilterComposer,
@@ -5348,7 +5348,7 @@ class $$SyncPairsTableTableManager
             bool syncRunsRefs,
           })
         > {
-  $$SyncPairsTableTableManager(_$PonteDatabase db, $SyncPairsTable table)
+  $$SyncPairsTableTableManager(_$AmphionDatabase db, $SyncPairsTable table)
     : super(
         TableManagerState(
           db: db,
@@ -5563,7 +5563,7 @@ class $$SyncPairsTableTableManager
 
 typedef $$SyncPairsTableProcessedTableManager =
     ProcessedTableManager<
-      _$PonteDatabase,
+      _$AmphionDatabase,
       $SyncPairsTable,
       SyncPair,
       $$SyncPairsTableFilterComposer,
@@ -5618,10 +5618,10 @@ typedef $$SyncEntriesTableUpdateCompanionBuilder =
     });
 
 final class $$SyncEntriesTableReferences
-    extends BaseReferences<_$PonteDatabase, $SyncEntriesTable, SyncEntry> {
+    extends BaseReferences<_$AmphionDatabase, $SyncEntriesTable, SyncEntry> {
   $$SyncEntriesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $SyncPairsTable _pairIdTable(_$PonteDatabase db) =>
+  static $SyncPairsTable _pairIdTable(_$AmphionDatabase db) =>
       db.syncPairs.createAlias('sync_entries__pair_id__sync_pairs__id');
 
   $$SyncPairsTableProcessedTableManager get pairId {
@@ -5640,7 +5640,7 @@ final class $$SyncEntriesTableReferences
 }
 
 class $$SyncEntriesTableFilterComposer
-    extends Composer<_$PonteDatabase, $SyncEntriesTable> {
+    extends Composer<_$AmphionDatabase, $SyncEntriesTable> {
   $$SyncEntriesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -5743,7 +5743,7 @@ class $$SyncEntriesTableFilterComposer
 }
 
 class $$SyncEntriesTableOrderingComposer
-    extends Composer<_$PonteDatabase, $SyncEntriesTable> {
+    extends Composer<_$AmphionDatabase, $SyncEntriesTable> {
   $$SyncEntriesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -5846,7 +5846,7 @@ class $$SyncEntriesTableOrderingComposer
 }
 
 class $$SyncEntriesTableAnnotationComposer
-    extends Composer<_$PonteDatabase, $SyncEntriesTable> {
+    extends Composer<_$AmphionDatabase, $SyncEntriesTable> {
   $$SyncEntriesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -5947,7 +5947,7 @@ class $$SyncEntriesTableAnnotationComposer
 class $$SyncEntriesTableTableManager
     extends
         RootTableManager<
-          _$PonteDatabase,
+          _$AmphionDatabase,
           $SyncEntriesTable,
           SyncEntry,
           $$SyncEntriesTableFilterComposer,
@@ -5959,7 +5959,7 @@ class $$SyncEntriesTableTableManager
           SyncEntry,
           PrefetchHooks Function({bool pairId})
         > {
-  $$SyncEntriesTableTableManager(_$PonteDatabase db, $SyncEntriesTable table)
+  $$SyncEntriesTableTableManager(_$AmphionDatabase db, $SyncEntriesTable table)
     : super(
         TableManagerState(
           db: db,
@@ -6091,7 +6091,7 @@ class $$SyncEntriesTableTableManager
 
 typedef $$SyncEntriesTableProcessedTableManager =
     ProcessedTableManager<
-      _$PonteDatabase,
+      _$AmphionDatabase,
       $SyncEntriesTable,
       SyncEntry,
       $$SyncEntriesTableFilterComposer,
@@ -6135,14 +6135,14 @@ typedef $$SyncConflictsTableUpdateCompanionBuilder =
     });
 
 final class $$SyncConflictsTableReferences
-    extends BaseReferences<_$PonteDatabase, $SyncConflictsTable, SyncConflict> {
+    extends BaseReferences<_$AmphionDatabase, $SyncConflictsTable, SyncConflict> {
   $$SyncConflictsTableReferences(
     super.$_db,
     super.$_table,
     super.$_typedResult,
   );
 
-  static $SyncPairsTable _pairIdTable(_$PonteDatabase db) =>
+  static $SyncPairsTable _pairIdTable(_$AmphionDatabase db) =>
       db.syncPairs.createAlias('sync_conflicts__pair_id__sync_pairs__id');
 
   $$SyncPairsTableProcessedTableManager get pairId {
@@ -6161,7 +6161,7 @@ final class $$SyncConflictsTableReferences
 }
 
 class $$SyncConflictsTableFilterComposer
-    extends Composer<_$PonteDatabase, $SyncConflictsTable> {
+    extends Composer<_$AmphionDatabase, $SyncConflictsTable> {
   $$SyncConflictsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -6249,7 +6249,7 @@ class $$SyncConflictsTableFilterComposer
 }
 
 class $$SyncConflictsTableOrderingComposer
-    extends Composer<_$PonteDatabase, $SyncConflictsTable> {
+    extends Composer<_$AmphionDatabase, $SyncConflictsTable> {
   $$SyncConflictsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -6337,7 +6337,7 @@ class $$SyncConflictsTableOrderingComposer
 }
 
 class $$SyncConflictsTableAnnotationComposer
-    extends Composer<_$PonteDatabase, $SyncConflictsTable> {
+    extends Composer<_$AmphionDatabase, $SyncConflictsTable> {
   $$SyncConflictsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -6415,7 +6415,7 @@ class $$SyncConflictsTableAnnotationComposer
 class $$SyncConflictsTableTableManager
     extends
         RootTableManager<
-          _$PonteDatabase,
+          _$AmphionDatabase,
           $SyncConflictsTable,
           SyncConflict,
           $$SyncConflictsTableFilterComposer,
@@ -6428,7 +6428,7 @@ class $$SyncConflictsTableTableManager
           PrefetchHooks Function({bool pairId})
         > {
   $$SyncConflictsTableTableManager(
-    _$PonteDatabase db,
+    _$AmphionDatabase db,
     $SyncConflictsTable table,
   ) : super(
         TableManagerState(
@@ -6549,7 +6549,7 @@ class $$SyncConflictsTableTableManager
 
 typedef $$SyncConflictsTableProcessedTableManager =
     ProcessedTableManager<
-      _$PonteDatabase,
+      _$AmphionDatabase,
       $SyncConflictsTable,
       SyncConflict,
       $$SyncConflictsTableFilterComposer,
@@ -6597,10 +6597,10 @@ typedef $$SyncRunsTableUpdateCompanionBuilder = SyncRunsCompanion Function({
 });
 
 final class $$SyncRunsTableReferences
-    extends BaseReferences<_$PonteDatabase, $SyncRunsTable, SyncRun> {
+    extends BaseReferences<_$AmphionDatabase, $SyncRunsTable, SyncRun> {
   $$SyncRunsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $SyncPairsTable _pairIdTable(_$PonteDatabase db) =>
+  static $SyncPairsTable _pairIdTable(_$AmphionDatabase db) =>
       db.syncPairs.createAlias('sync_runs__pair_id__sync_pairs__id');
 
   $$SyncPairsTableProcessedTableManager get pairId {
@@ -6618,7 +6618,7 @@ final class $$SyncRunsTableReferences
   }
 
   static MultiTypedResultKey<$SyncLogsTable, List<SyncLog>> _syncLogsRefsTable(
-    _$PonteDatabase db,
+    _$AmphionDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.syncLogs,
     aliasName: 'sync_runs__id__sync_logs__run_id',
@@ -6638,7 +6638,7 @@ final class $$SyncRunsTableReferences
 }
 
 class $$SyncRunsTableFilterComposer
-    extends Composer<_$PonteDatabase, $SyncRunsTable> {
+    extends Composer<_$AmphionDatabase, $SyncRunsTable> {
   $$SyncRunsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -6766,7 +6766,7 @@ class $$SyncRunsTableFilterComposer
 }
 
 class $$SyncRunsTableOrderingComposer
-    extends Composer<_$PonteDatabase, $SyncRunsTable> {
+    extends Composer<_$AmphionDatabase, $SyncRunsTable> {
   $$SyncRunsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -6869,7 +6869,7 @@ class $$SyncRunsTableOrderingComposer
 }
 
 class $$SyncRunsTableAnnotationComposer
-    extends Composer<_$PonteDatabase, $SyncRunsTable> {
+    extends Composer<_$AmphionDatabase, $SyncRunsTable> {
   $$SyncRunsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -6977,7 +6977,7 @@ class $$SyncRunsTableAnnotationComposer
 class $$SyncRunsTableTableManager
     extends
         RootTableManager<
-          _$PonteDatabase,
+          _$AmphionDatabase,
           $SyncRunsTable,
           SyncRun,
           $$SyncRunsTableFilterComposer,
@@ -6989,7 +6989,7 @@ class $$SyncRunsTableTableManager
           SyncRun,
           PrefetchHooks Function({bool pairId, bool syncLogsRefs})
         > {
-  $$SyncRunsTableTableManager(_$PonteDatabase db, $SyncRunsTable table)
+  $$SyncRunsTableTableManager(_$AmphionDatabase db, $SyncRunsTable table)
     : super(
         TableManagerState(
           db: db,
@@ -7139,7 +7139,7 @@ class $$SyncRunsTableTableManager
 
 typedef $$SyncRunsTableProcessedTableManager =
     ProcessedTableManager<
-      _$PonteDatabase,
+      _$AmphionDatabase,
       $SyncRunsTable,
       SyncRun,
       $$SyncRunsTableFilterComposer,
@@ -7171,10 +7171,10 @@ typedef $$SyncLogsTableUpdateCompanionBuilder = SyncLogsCompanion Function({
 });
 
 final class $$SyncLogsTableReferences
-    extends BaseReferences<_$PonteDatabase, $SyncLogsTable, SyncLog> {
+    extends BaseReferences<_$AmphionDatabase, $SyncLogsTable, SyncLog> {
   $$SyncLogsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $SyncRunsTable _runIdTable(_$PonteDatabase db) =>
+  static $SyncRunsTable _runIdTable(_$AmphionDatabase db) =>
       db.syncRuns.createAlias('sync_logs__run_id__sync_runs__id');
 
   $$SyncRunsTableProcessedTableManager get runId {
@@ -7193,7 +7193,7 @@ final class $$SyncLogsTableReferences
 }
 
 class $$SyncLogsTableFilterComposer
-    extends Composer<_$PonteDatabase, $SyncLogsTable> {
+    extends Composer<_$AmphionDatabase, $SyncLogsTable> {
   $$SyncLogsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -7256,7 +7256,7 @@ class $$SyncLogsTableFilterComposer
 }
 
 class $$SyncLogsTableOrderingComposer
-    extends Composer<_$PonteDatabase, $SyncLogsTable> {
+    extends Composer<_$AmphionDatabase, $SyncLogsTable> {
   $$SyncLogsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -7319,7 +7319,7 @@ class $$SyncLogsTableOrderingComposer
 }
 
 class $$SyncLogsTableAnnotationComposer
-    extends Composer<_$PonteDatabase, $SyncLogsTable> {
+    extends Composer<_$AmphionDatabase, $SyncLogsTable> {
   $$SyncLogsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -7372,7 +7372,7 @@ class $$SyncLogsTableAnnotationComposer
 class $$SyncLogsTableTableManager
     extends
         RootTableManager<
-          _$PonteDatabase,
+          _$AmphionDatabase,
           $SyncLogsTable,
           SyncLog,
           $$SyncLogsTableFilterComposer,
@@ -7384,7 +7384,7 @@ class $$SyncLogsTableTableManager
           SyncLog,
           PrefetchHooks Function({bool runId})
         > {
-  $$SyncLogsTableTableManager(_$PonteDatabase db, $SyncLogsTable table)
+  $$SyncLogsTableTableManager(_$AmphionDatabase db, $SyncLogsTable table)
     : super(
         TableManagerState(
           db: db,
@@ -7485,7 +7485,7 @@ class $$SyncLogsTableTableManager
 
 typedef $$SyncLogsTableProcessedTableManager =
     ProcessedTableManager<
-      _$PonteDatabase,
+      _$AmphionDatabase,
       $SyncLogsTable,
       SyncLog,
       $$SyncLogsTableFilterComposer,
@@ -7498,9 +7498,9 @@ typedef $$SyncLogsTableProcessedTableManager =
       PrefetchHooks Function({bool runId})
     >;
 
-class $PonteDatabaseManager {
-  final _$PonteDatabase _db;
-  $PonteDatabaseManager(this._db);
+class $AmphionDatabaseManager {
+  final _$AmphionDatabase _db;
+  $AmphionDatabaseManager(this._db);
   $$DriveAccountsTableTableManager get driveAccounts =>
       $$DriveAccountsTableTableManager(_db, _db.driveAccounts);
   $$SyncPairsTableTableManager get syncPairs =>

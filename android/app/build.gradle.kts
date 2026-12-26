@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.local.ponte"
+    namespace = "dev.local.amphion"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -17,7 +17,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.local.ponte"
+        applicationId = "dev.local.amphion"
         minSdk = 26
         targetSdk = 36
         versionCode = flutter.versionCode

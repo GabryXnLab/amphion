@@ -26,13 +26,13 @@ String normalizeRelativePath(String raw) {
   return normalizeNfc(value);
 }
 
-/// Vero se qualunque segmento del percorso inizia con `.ponte-` (riservato a
+/// Vero se qualunque segmento del percorso inizia con `.amphion-` (riservato a
 /// cestino, metadati e file temporanei interni).
-bool isReservedPontePath(String relativePath) {
+bool isReservedAmphionPath(String relativePath) {
   final normalized = normalizeRelativePath(relativePath);
   if (normalized.isEmpty) return false;
   for (final segment in normalized.split('/')) {
-    if (segment.startsWith('.ponte-')) return true;
+    if (segment.startsWith('.amphion-')) return true;
   }
   return false;
 }

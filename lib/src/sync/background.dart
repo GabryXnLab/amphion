@@ -15,13 +15,13 @@ import '../drive/drive_remote.dart';
 import 'engine.dart';
 
 /// Nome del canale MethodChannel usato per pianificare WorkManager.
-const String kSyncScheduleChannel = 'ponte/sync-schedule';
+const String kSyncScheduleChannel = 'amphion/sync-schedule';
 
 /// Nome del canale MethodChannel bidirezionale per progresso e cancellazione.
-const String kSyncProgressChannel = 'ponte/sync-progress';
+const String kSyncProgressChannel = 'amphion/sync-progress';
 
 /// Nome del canale MethodChannel per leggere lo stato della rete Android.
-const String kNetworkChannel = 'ponte/network';
+const String kNetworkChannel = 'amphion/network';
 
 /// Bridge verso i canali nativi Kotlin (`SyncScheduler`, `SyncWorker`, `NetworkWatcher`).
 class SyncSchedulerBridge {
@@ -106,7 +106,7 @@ class SyncSchedulerBridge {
     }
   }
 
-  /// Rileva lo stato di rete corrente dal canale `ponte/network`.
+  /// Rileva lo stato di rete corrente dal canale `amphion/network`.
   static Future<NetworkState> currentNetworkState() async {
     try {
       final raw = await _networkChannel.invokeMethod<String>('getNetworkType');
@@ -126,8 +126,8 @@ class SyncSchedulerBridge {
 
 /// Esegue tutte le coppie abilitate in serie dentro l'isolate headless di WorkManager.
 ///
-/// Apre `PonteDatabase` con `WAL` + `shareAcrossIsolates: true` (default di
-/// `PonteDatabase`), ascolta `cancel` sul canale `ponte/sync-progress`, riporta
+/// Apre `AmphionDatabase` con `WAL` + `shareAcrossIsolates: true` (default di
+/// `AmphionDatabase`), ascolta `cancel` sul canale `amphion/sync-progress`, riporta
 /// l'avanzamento alla notifica foreground e chiude sempre con `done` o `retry`.
 Future<void> runBackgroundSyncEntrypoint() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -142,7 +142,7 @@ Future<void> runBackgroundSyncEntrypoint() async {
     }
   });
 
-  final db = PonteDatabase();
+  final db = AmphionDatabase();
   final clients = <String, DriveClient>{};
 
   try {

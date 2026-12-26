@@ -1,4 +1,4 @@
-package dev.local.ponte
+package dev.local.amphion
 
 import android.content.Context
 import androidx.work.BackoffPolicy
@@ -90,9 +90,9 @@ class SyncScheduler(messenger: BinaryMessenger, private val context: Context) :
     }
 
     companion object {
-        const val CHANNEL = "ponte/sync-schedule"
-        const val PERIODIC_WORK_NAME = "ponte.sync.periodic"
-        const val ONE_TIME_WORK_NAME = "ponte.sync.onetime"
+        const val CHANNEL = "amphion/sync-schedule"
+        const val PERIODIC_WORK_NAME = "amphion.sync.periodic"
+        const val ONE_TIME_WORK_NAME = "amphion.sync.onetime"
         private const val MIN_PERIODIC_MINUTES = 15
         private const val DEFAULT_BACKOFF_SECONDS = 30
 

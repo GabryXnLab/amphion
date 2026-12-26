@@ -26,7 +26,7 @@ class ConfigImportResult {
 /// per consentire la rimappatura dell'account al momento dell'importazione.
 String exportPairsToJson(List<SyncPairConfig> pairs) {
   final payload = {
-    'format': 'ponte-pairs-backup',
+    'format': 'amphion-pairs-backup',
     'version': 1,
     'exportedAt': DateTime.now().toUtc().toIso8601String(),
     'pairs': pairs

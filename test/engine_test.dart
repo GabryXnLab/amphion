@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ponte/src/core/lock.dart';
-import 'package:ponte/src/core/models.dart';
-import 'package:ponte/src/data/db/database.dart';
-import 'package:ponte/src/data/device_fs.dart';
-import 'package:ponte/src/drive/drive_remote.dart';
-import 'package:ponte/src/sync/engine.dart';
+import 'package:amphion/src/core/lock.dart';
+import 'package:amphion/src/core/models.dart';
+import 'package:amphion/src/data/db/database.dart';
+import 'package:amphion/src/data/device_fs.dart';
+import 'package:amphion/src/drive/drive_remote.dart';
+import 'package:amphion/src/sync/engine.dart';
 
 const _localRoot = '/test/local';
 const _remoteRootId = 'root';
@@ -39,7 +39,7 @@ SyncPairConfig _makePair({
 }
 
 void main() {
-  late PonteDatabase db;
+  late AmphionDatabase db;
   late InMemoryLocalFs localFs;
   late InMemoryRemoteFs remoteFs;
   late Directory lockDir;
@@ -47,10 +47,10 @@ void main() {
   late SyncEngine engine;
 
   setUp(() async {
-    db = PonteDatabase.forTesting(NativeDatabase.memory());
+    db = AmphionDatabase.forTesting(NativeDatabase.memory());
     localFs = InMemoryLocalFs();
     remoteFs = InMemoryRemoteFs(rootId: _remoteRootId);
-    lockDir = await Directory.systemTemp.createTemp('ponte_engine_test_');
+    lockDir = await Directory.systemTemp.createTemp('amphion_engine_test_');
     lock = SyncLock(lockDir);
     engine = SyncEngine(
       db: db,
@@ -234,7 +234,7 @@ void main() {
   });
 
   group('SyncEngine - cestino locale e dryRun', () {
-    test('useLocalTrash = true sposta in .ponte-trash/ e crea .nomedia', () async {
+    test('useLocalTrash = true sposta in .amphion-trash/ e crea .nomedia', () async {
       final pair = _makePair(
         mode: SyncMode.downloadMirror,
         constraints: const SyncConstraints(useLocalTrash: true),
@@ -246,13 +246,13 @@ void main() {
       final run = await engine.run(pair);
       expect(run.deleted, equals(1));
       expect(localFs.peekBytes(_localRoot, 'extra.txt'), isNull);
-      expect(localFs.peekBytes(_localRoot, '.ponte-trash/.nomedia'), isNotNull);
+      expect(localFs.peekBytes(_localRoot, '.amphion-trash/.nomedia'), isNotNull);
 
       final today = DateTime.now();
       final day =
           '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
       expect(
-        localFs.peekBytes(_localRoot, '.ponte-trash/$day/extra.txt'),
+        localFs.peekBytes(_localRoot, '.amphion-trash/$day/extra.txt'),
         equals(utf8.encode('spazzatura')),
       );
     });
@@ -282,7 +282,7 @@ void main() {
     });
   });
 
-  group('PonteDatabase - FK cascade e pruneOldRuns', () {
+  group('AmphionDatabase - FK cascade e pruneOldRuns', () {
     test('deleteAccount rimuove in cascata coppie, entry, conflitti, run e log', () async {
       final pair = _makePair();
       await db.upsertPair(pair);

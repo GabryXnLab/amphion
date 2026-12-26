@@ -115,7 +115,7 @@ class KSection extends StatelessWidget {
                 label.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: PonteType.overline(color: context.tokens.muted),
+                style: AmphionType.overline(color: context.tokens.muted),
               ),
             ),
             if (trailing != null) ...[const SizedBox(width: 12), trailing!],
@@ -188,7 +188,7 @@ class KButton extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: PonteType.title(15, weight: 700, color: foreground),
+                    style: AmphionType.title(15, weight: 700, color: foreground),
                   ),
                 ),
               ],
@@ -322,7 +322,7 @@ class KGhostButton extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: PonteType.title(
+                  style: AmphionType.title(
                     14.5,
                     weight: 600,
                     color: scheme.onSurface,
@@ -437,7 +437,7 @@ class KChip extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: PonteType.label(size: 13, color: foreground),
+                style: AmphionType.label(size: 13, color: foreground),
               ),
             ],
           ),
@@ -532,7 +532,7 @@ class KTag extends StatelessWidget {
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: PonteType.label(size: size, color: tint.foreground),
+                  style: AmphionType.label(size: size, color: tint.foreground),
                 ),
               ),
             ],
@@ -620,7 +620,7 @@ class KSegmented extends StatelessWidget {
                                     options[i],
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: PonteType.label(
+                                    style: AmphionType.label(
                                       size: 13,
                                       color: i == index
                                           ? scheme.onPrimary
@@ -666,7 +666,7 @@ class KFigure extends StatelessWidget {
           Text(
             value,
             maxLines: 1,
-            style: PonteType.figure(
+            style: AmphionType.figure(
               size,
               color: tint ?? context.colors.onSurface,
             ),
@@ -676,7 +676,7 @@ class KFigure extends StatelessWidget {
             label.toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: PonteType.overline(size: 10, color: context.tokens.muted),
+            style: AmphionType.overline(size: 10, color: context.tokens.muted),
           ),
         ],
       );
@@ -743,7 +743,7 @@ class KStatCard extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: PonteType.label(color: muted),
+                  style: AmphionType.label(color: muted),
                 ),
               ),
             ],
@@ -754,7 +754,7 @@ class KStatCard extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               value,
-              style: PonteType.figure(
+              style: AmphionType.figure(
                 26,
                 color: tint ?? context.colors.onSurface,
               ),
@@ -766,7 +766,7 @@ class KStatCard extends StatelessWidget {
               caption!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: PonteType.label(size: 11.5, color: muted),
+              style: AmphionType.label(size: 11.5, color: muted),
             ),
           ],
         ],
@@ -829,7 +829,7 @@ class KTile extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: PonteType.title(
+                    style: AmphionType.title(
                       14.5,
                       color: tint ?? scheme.onSurface,
                     ),
@@ -840,7 +840,7 @@ class KTile extends StatelessWidget {
                       subtitle!,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: PonteType.body(12.5, color: muted),
+                      style: AmphionType.body(12.5, color: muted),
                     ),
                   ],
                 ],
@@ -928,14 +928,14 @@ class KEmpty extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: PonteType.display(compact ? 16 : 20),
+              style: AmphionType.display(compact ? 16 : 20),
             ),
             if (message != null) ...[
               const SizedBox(height: 10),
               Text(
                 message!,
                 textAlign: TextAlign.center,
-                style: PonteType.body(
+                style: AmphionType.body(
                   compact ? 13 : 14,
                   color: context.tokens.muted,
                 ),
@@ -1016,7 +1016,7 @@ class _EntranceState extends State<Entrance>
 }
 
 /// Il foglio che sale dal basso, con il suo titolo e la sua croce.
-Future<T?> showPonteSheet<T>(
+Future<T?> showAmphionSheet<T>(
   BuildContext context, {
   required String title,
   required Widget Function(BuildContext context) builder,
@@ -1066,7 +1066,7 @@ class KSheet extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 18, 12, 14),
             child: Row(
               children: [
-                Expanded(child: Text(title, style: PonteType.display(19))),
+                Expanded(child: Text(title, style: AmphionType.display(19))),
                 if (action != null) ...[action!, const SizedBox(width: 4)],
                 IconButton(
                   tooltip: 'Chiudi',

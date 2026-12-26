@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,8 +8,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/lock.dart';
 import '../core/models.dart';
+import '../data/config_backup.dart';
 import '../data/db/database.dart';
 import '../data/device_fs.dart';
+import '../data/hestia_client.dart';
+import '../drive/cloud_routines.dart';
 import '../drive/drive_auth.dart';
 import '../drive/drive_client.dart';
 import '../drive/drive_remote.dart';
@@ -16,11 +20,11 @@ import 'background.dart';
 import 'engine.dart';
 
 /// Chiave di persistenza del tema in `SharedPreferences`.
-const String _kThemeModeKey = 'ponte_theme_mode';
+const String _kThemeModeKey = 'amphion_theme_mode';
 
 /// Provider del database SQLite principale (chiuso automaticamente al dispose).
-final databaseProvider = Provider<PonteDatabase>((ref) {
-  final db = PonteDatabase();
+final databaseProvider = Provider<AmphionDatabase>((ref) {
+  final db = AmphionDatabase();
   ref.onDispose(db.close);
   return db;
 });
@@ -31,7 +35,7 @@ final localFsProvider = Provider<LocalFs>((ref) => const RealLocalFs());
 /// Provider del lock esclusivo per coppia (ovverridabile da `main.dart` con
 /// la directory privata `getApplicationSupportDirectory()/locks`).
 final syncLockProvider = Provider<SyncLock>((ref) {
-  return SyncLock(Directory(p.join(Directory.systemTemp.path, 'ponte-locks')));
+  return SyncLock(Directory(p.join(Directory.systemTemp.path, 'amphion-locks')));
 });
 
 /// Provider dell'autenticatore Google Drive v7.
@@ -323,4 +327,318 @@ class ActiveSyncNotifier extends Notifier<ActiveSyncState> {
 final activeSyncProvider =
     NotifierProvider<ActiveSyncNotifier, ActiveSyncState>(
   ActiveSyncNotifier.new,
+);
+
+/// Configurazione Hestia letta dai `--dart-define` di compilazione.
+final hestiaConfigProvider = Provider<HestiaConfig>((ref) {
+  return HestiaConfig.fromEnvironment();
+});
+
+/// Client HTTP puro per il backend Hestia (GoTrue + PostgREST).
+final hestiaClientProvider = Provider<HestiaClient>((ref) {
+  final client = HestiaClient(config: ref.watch(hestiaConfigProvider));
+  ref.onDispose(client.close);
+  return client;
+});
+
+/// Notifier per l'identità persistente del dispositivo corrente.
+class DeviceIdentityNotifier extends Notifier<DeviceIdentity> {
+  @override
+  DeviceIdentity build() {
+    final initial = DeviceIdentity.generate();
+    _load(initial);
+    return initial;
+  }
+
+  Future<void> _load(DeviceIdentity fallback) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(deviceIdentityPrefsKey);
+      if (raw != null && raw.trim().isNotEmpty) {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map<String, Object?>) {
+          state = DeviceIdentity.fromJson(decoded);
+          return;
+        }
+      }
+      await _persist(fallback);
+    } catch (_) {
+      // Mantiene l'identità in memoria se SharedPreferences non è disponibile.
+    }
+  }
+
+  Future<void> _persist(DeviceIdentity identity) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        deviceIdentityPrefsKey,
+        jsonEncode(identity.toJson()),
+      );
+    } catch (_) {
+      // Ignora errori di persistenza non critici.
+    }
+  }
+
+  /// Aggiorna e persiste il nome leggibile del dispositivo corrente.
+  Future<void> setName(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return;
+    final updated = state.copyWith(
+      deviceName: trimmed,
+      updatedAt: DateTime.now().toUtc(),
+    );
+    state = updated;
+    await _persist(updated);
+  }
+}
+
+/// Provider dell'identità del dispositivo corrente.
+final deviceIdentityProvider =
+    NotifierProvider<DeviceIdentityNotifier, DeviceIdentity>(
+  DeviceIdentityNotifier.new,
+);
+
+/// Notifier della sessione utente Hestia.
+///
+/// La sessione viene salvata in `SharedPreferences` sotto
+/// [hestiaSessionPrefsKey]; su mobile si potrà migrare a
+/// `flutter_secure_storage`.
+class HestiaSessionNotifier extends Notifier<HestiaSession?> {
+  @override
+  HestiaSession? build() {
+    _loadSaved();
+    return null;
+  }
+
+  Future<void> _loadSaved() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(hestiaSessionPrefsKey);
+      if (raw == null || raw.trim().isEmpty) return;
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, Object?>) {
+        final loaded = HestiaSession.fromJson(decoded);
+        if (loaded.accessToken.isNotEmpty) {
+          state = loaded;
+        }
+      }
+    } catch (_) {
+      // Ignora sessioni corrotte o SharedPreferences non disponibile.
+    }
+  }
+
+  Future<void> _persist(HestiaSession? session) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (session == null) {
+        await prefs.remove(hestiaSessionPrefsKey);
+      } else {
+        await prefs.setString(
+          hestiaSessionPrefsKey,
+          jsonEncode(session.toJson()),
+        );
+      }
+    } catch (_) {
+      // Ignora errori di persistenza non critici.
+    }
+  }
+
+  /// Accesso principale con email e password.
+  Future<HestiaSession> signInWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    final session = await ref.read(hestiaClientProvider).signInWithPassword(
+          email: email,
+          password: password,
+        );
+    state = session;
+    await _persist(session);
+    return session;
+  }
+
+  /// Registrazione con email e password.
+  Future<HestiaAuthOutcome> signUp({
+    required String email,
+    required String password,
+  }) async {
+    final outcome = await ref.read(hestiaClientProvider).signUp(
+          email: email,
+          password: password,
+        );
+    final session = outcome.session;
+    if (session != null) {
+      state = session;
+      await _persist(session);
+    }
+    return outcome;
+  }
+
+  /// Accesso secondario con ID token Google.
+  Future<HestiaSession> signInWithGoogleIdToken(String idToken) async {
+    final session =
+        await ref.read(hestiaClientProvider).signInWithGoogleIdToken(idToken);
+    state = session;
+    await _persist(session);
+    return session;
+  }
+
+  /// Verifica un codice OTP inviato via email.
+  Future<HestiaAuthOutcome> verifyOtp({
+    required String type,
+    required String email,
+    required String token,
+  }) async {
+    final outcome = await ref.read(hestiaClientProvider).verifyOtp(
+          type: type,
+          email: email,
+          token: token,
+        );
+    final session = outcome.session;
+    if (session != null) {
+      state = session;
+      await _persist(session);
+    }
+    return outcome;
+  }
+
+  /// Invia email di recupero password.
+  Future<void> recoverPassword(String email) {
+    return ref.read(hestiaClientProvider).recoverPassword(email);
+  }
+
+  /// Imposta o cambia la password per l'account autenticato.
+  Future<void> updatePassword(String newPassword) async {
+    final session = await ensureValidSession();
+    await ref.read(hestiaClientProvider).updatePassword(
+          accessToken: session.accessToken,
+          newPassword: newPassword,
+        );
+  }
+
+  /// Restituisce una sessione valida, rinnovando il token se scaduto.
+  Future<HestiaSession> ensureValidSession() async {
+    final current = state;
+    if (current == null || current.accessToken.isEmpty) {
+      throw const HestiaException(
+        kind: HestiaErrorKind.signedOut,
+        message: 'Accedi al tuo account Amphion per continuare.',
+      );
+    }
+    if (!current.isExpired) return current;
+
+    if (current.refreshToken.isEmpty) {
+      await clearLocal();
+      throw const HestiaException(
+        kind: HestiaErrorKind.signedOut,
+        message: 'Sessione scaduta: effettua nuovamente l\'accesso.',
+      );
+    }
+    try {
+      final refreshed = await ref
+          .read(hestiaClientProvider)
+          .refreshSession(current.refreshToken);
+      state = refreshed;
+      await _persist(refreshed);
+      return refreshed;
+    } on HestiaException catch (err) {
+      if (err.isSignedOut) {
+        await clearLocal();
+      }
+      rethrow;
+    }
+  }
+
+  /// Rimuove la sessione locale senza chiamare il server.
+  Future<void> clearLocal() async {
+    state = null;
+    await _persist(null);
+  }
+
+  /// Disconnette l'account Hestia.
+  Future<void> signOut() async {
+    final current = state;
+    if (current != null && current.accessToken.isNotEmpty) {
+      try {
+        await ref.read(hestiaClientProvider).signOut(current.accessToken);
+      } catch (_) {
+        // Puliamo comunque la sessione locale anche se offline.
+      }
+    }
+    await clearLocal();
+  }
+}
+
+/// Provider della sessione utente Hestia corrente.
+final hestiaSessionProvider =
+    NotifierProvider<HestiaSessionNotifier, HestiaSession?>(
+  HestiaSessionNotifier.new,
+);
+
+/// Operazioni ad alto livello per salvare/ripristinare le routine su Hestia.
+class CloudRoutinesController {
+  const CloudRoutinesController(this._ref);
+
+  final Ref _ref;
+
+  /// Salva su Hestia tutte le coppie locali associate al dispositivo corrente.
+  Future<DeviceRoutineBackup> saveCurrentDevice() async {
+    final session =
+        await _ref.read(hestiaSessionProvider.notifier).ensureValidSession();
+    final device = _ref.read(deviceIdentityProvider);
+    final pairs = await _ref.read(databaseProvider).getPairs();
+    final pairsJson = serializePairsForCloud(pairs);
+    final record = await _ref.read(hestiaClientProvider).upsertDeviceRoutines(
+          accessToken: session.accessToken,
+          userId: session.user.id,
+          deviceId: device.deviceId,
+          deviceName: device.deviceName,
+          pairsJson: pairsJson,
+          pairCount: pairs.length,
+        );
+    return DeviceRoutineBackup.fromHestiaRecord(record);
+  }
+
+  /// Elenca tutti i backup per dispositivo salvati sull'account Hestia.
+  Future<List<DeviceRoutineBackup>> listDevices() async {
+    final session =
+        await _ref.read(hestiaSessionProvider.notifier).ensureValidSession();
+    final records = await _ref.read(hestiaClientProvider).listDeviceRoutines(
+          accessToken: session.accessToken,
+        );
+    return records
+        .map(DeviceRoutineBackup.fromHestiaRecord)
+        .toList(growable: false);
+  }
+
+  /// Elimina dal cloud il backup di un dispositivo specifico.
+  Future<void> deleteDevice(String deviceId) async {
+    final session =
+        await _ref.read(hestiaSessionProvider.notifier).ensureValidSession();
+    await _ref.read(hestiaClientProvider).deleteDeviceRoutines(
+          accessToken: session.accessToken,
+          deviceId: deviceId,
+        );
+  }
+
+  /// Ripristina in locale le coppie di [backup] rimappando le email sugli
+  /// account Google Drive attualmente collegati.
+  Future<ConfigImportResult> restoreBackup(DeviceRoutineBackup backup) async {
+    final db = _ref.read(databaseProvider);
+    final accounts = await db.getAccounts();
+    final emailToId = {for (final acc in accounts) acc.email: acc.id};
+    final result = restoreFromBackup(
+      backup: backup,
+      emailToAccountId: emailToId,
+    );
+    for (final pair in result.pairs) {
+      await db.upsertPair(pair);
+    }
+    return result;
+  }
+}
+
+/// Provider del controller cloud per le routine su Hestia.
+final cloudRoutinesControllerProvider = Provider<CloudRoutinesController>(
+  CloudRoutinesController.new,
 );

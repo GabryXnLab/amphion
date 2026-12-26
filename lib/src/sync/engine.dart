@@ -16,7 +16,7 @@ import 'planner.dart';
 /// gestione conflitti, persistenza DB e protezioni anti-perdita dati.
 class SyncEngine {
   SyncEngine({
-    required PonteDatabase db,
+    required AmphionDatabase db,
     required LocalFs localFs,
     required RemoteFs Function(SyncPairConfig pair) remoteFactory,
     required SyncLock lock,
@@ -31,7 +31,7 @@ class SyncEngine {
         _storagePermissionCheck = storagePermissionCheck,
         _clock = clock ?? DateTime.now;
 
-  final PonteDatabase _db;
+  final AmphionDatabase _db;
   final LocalFs _localFs;
   final RemoteFs Function(SyncPairConfig pair) _remoteFactory;
   final SyncLock _lock;
@@ -1011,7 +1011,7 @@ class SyncEngine {
             if (cleaned > 0) {
               emitLog(
                 'info',
-                '.ponte-trash',
+                '.amphion-trash',
                 'cleanTrash',
                 'Rimossi $cleaned file scaduti dal cestino locale',
               );
@@ -1020,7 +1020,7 @@ class SyncEngine {
             warningCount++;
             emitLog(
               'warn',
-              '.ponte-trash',
+              '.amphion-trash',
               'cleanTrash',
               'Pulizia cestino locale fallita: $e',
             );

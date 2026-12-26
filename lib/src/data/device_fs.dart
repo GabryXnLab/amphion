@@ -49,7 +49,7 @@ abstract class LocalFs {
     String? partTag,
   });
 
-  /// Sposta il file nel cestino `.ponte-trash/` assicurando il marker `.nomedia`.
+  /// Sposta il file nel cestino `.amphion-trash/` assicurando il marker `.nomedia`.
   Future<void> moveToTrash(String rootPath, String relativePath, DateTime now);
 
   /// Elimina definitivamente i file del cestino più vecchi di [retentionDays].
@@ -84,7 +84,7 @@ DateTime? _parseTrashBucketDate(String relativePath) {
 class RealLocalFs implements LocalFs {
   const RealLocalFs();
 
-  static const _trashDirName = '.ponte-trash';
+  static const _trashDirName = '.amphion-trash';
 
   String _resolve(String rootPath, String relativePath) {
     final normalized = normalizeRelativePath(relativePath);
@@ -132,7 +132,7 @@ class RealLocalFs implements LocalFs {
         final rel = normalizeRelativePath(
           relPrefix.isEmpty ? name : '$relPrefix/$name',
         );
-        if (isReservedPontePath(rel)) {
+        if (isReservedAmphionPath(rel)) {
           excludedPaths.add(rel);
           continue;
         }
@@ -759,8 +759,8 @@ class InMemoryLocalFs implements LocalFs {
 
     final day =
         '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-    putFile(rootPath, '.ponte-trash/.nomedia', const [], modifiedMs: now.millisecondsSinceEpoch);
-    final trashPath = '.ponte-trash/$day/$normalized';
+    putFile(rootPath, '.amphion-trash/.nomedia', const [], modifiedMs: now.millisecondsSinceEpoch);
+    final trashPath = '.amphion-trash/$day/$normalized';
     _ensureParentDirs(bucket, trashPath);
     bucket[trashPath] = node;
     bucket.remove(normalized);
@@ -777,7 +777,7 @@ class InMemoryLocalFs implements LocalFs {
         now.subtract(Duration(days: retentionDays)).millisecondsSinceEpoch;
     final toRemove = <String>[];
     for (final entry in bucket.entries) {
-      if (!entry.key.startsWith('.ponte-trash/')) continue;
+      if (!entry.key.startsWith('.amphion-trash/')) continue;
       if (entry.value.isDir) continue;
       if (p.posix.basename(entry.key) == '.nomedia') continue;
       final bucketDate = _parseTrashBucketDate(entry.key);

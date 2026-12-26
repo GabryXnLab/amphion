@@ -7,16 +7,20 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../core/models.dart';
 import '../../data/config_backup.dart';
+import '../../data/hestia_client.dart';
+import '../../drive/cloud_routines.dart';
 import '../../sync/providers.dart';
 import '../theme.dart';
 import '../widgets/kit.dart';
 
-/// Impostazioni globali di Ponte.
+/// Impostazioni globali di Amphion.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -30,6 +34,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
   PermissionStatus _notifStatus = PermissionStatus.denied;
   bool _authBusy = false;
   bool _backupBusy = false;
+  bool _hestiaBusy = false;
+  bool _cloudBusy = false;
+
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   @override
   void initState() {
@@ -41,6 +50,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 
@@ -73,6 +84,347 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
       await openAppSettings();
     }
     await _refreshPermissions();
+  }
+
+  void _showSnack(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  Future<void> _hestiaSignIn() async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    if (email.isEmpty || password.isEmpty) {
+      _showSnack('Inserisci email e password.');
+      return;
+    }
+    setState(() => _hestiaBusy = true);
+    try {
+      await ref.read(hestiaSessionProvider.notifier).signInWithPassword(
+            email: email,
+            password: password,
+          );
+      _passwordController.clear();
+      _showSnack('Accesso effettuato come $email.');
+    } on Object catch (err) {
+      _showSnack('Accesso non riuscito: $err');
+    } finally {
+      if (mounted) setState(() => _hestiaBusy = false);
+    }
+  }
+
+  Future<void> _hestiaSignUp() async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    if (email.isEmpty || password.length < 8) {
+      _showSnack('Inserisci email e una password di almeno 8 caratteri.');
+      return;
+    }
+    setState(() => _hestiaBusy = true);
+    try {
+      final outcome = await ref.read(hestiaSessionProvider.notifier).signUp(
+            email: email,
+            password: password,
+          );
+      _passwordController.clear();
+      if (outcome.needsEmailConfirmation) {
+        _showSnack(
+          'Account creato. Controlla l\'email per confermare l\'indirizzo.',
+        );
+      } else {
+        _showSnack('Account creato e accesso effettuato.');
+      }
+    } on Object catch (err) {
+      _showSnack('Registrazione non riuscita: $err');
+    } finally {
+      if (mounted) setState(() => _hestiaBusy = false);
+    }
+  }
+
+  Future<void> _hestiaRecoverPassword() async {
+    final email = _emailController.text.trim();
+    if (email.isEmpty) {
+      _showSnack('Inserisci prima la tua email per il recupero password.');
+      return;
+    }
+    setState(() => _hestiaBusy = true);
+    try {
+      await ref.read(hestiaSessionProvider.notifier).recoverPassword(email);
+      _showSnack('Email di recupero inviata a $email (se registrata).');
+    } on Object catch (err) {
+      _showSnack('Recupero non riuscito: $err');
+    } finally {
+      if (mounted) setState(() => _hestiaBusy = false);
+    }
+  }
+
+  Future<void> _hestiaSignInWithGoogle() async {
+    setState(() => _hestiaBusy = true);
+    try {
+      await GoogleSignIn.instance.initialize();
+      final account = await GoogleSignIn.instance.authenticate();
+      final idToken = account.authentication.idToken;
+      if (idToken == null || idToken.isEmpty) {
+        _showSnack('Token ID Google non disponibile su questa build.');
+        return;
+      }
+      await ref
+          .read(hestiaSessionProvider.notifier)
+          .signInWithGoogleIdToken(idToken);
+      _showSnack('Accesso effettuato con Google (${account.email}).');
+    } on Object catch (err) {
+      _showSnack('Accesso Google non riuscito: $err');
+    } finally {
+      if (mounted) setState(() => _hestiaBusy = false);
+    }
+  }
+
+  Future<void> _hestiaChangePassword() async {
+    final controller = TextEditingController();
+    final newPassword = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Cambia password'),
+        content: TextField(
+          controller: controller,
+          obscureText: true,
+          decoration: const InputDecoration(
+            labelText: 'Nuova password (min. 8 caratteri)',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Annulla'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(controller.text),
+            child: const Text('Salva'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (newPassword == null || newPassword.length < 8) return;
+
+    setState(() => _hestiaBusy = true);
+    try {
+      await ref
+          .read(hestiaSessionProvider.notifier)
+          .updatePassword(newPassword);
+      _showSnack('Password aggiornata.');
+    } on Object catch (err) {
+      _showSnack('Cambio password non riuscito: $err');
+    } finally {
+      if (mounted) setState(() => _hestiaBusy = false);
+    }
+  }
+
+  Future<void> _hestiaSignOut() async {
+    setState(() => _hestiaBusy = true);
+    try {
+      await ref.read(hestiaSessionProvider.notifier).signOut();
+      _showSnack('Disconnesso dall\'account Amphion.');
+    } finally {
+      if (mounted) setState(() => _hestiaBusy = false);
+    }
+  }
+
+  Future<void> _editDeviceName(DeviceIdentity current) async {
+    final controller = TextEditingController(text: current.deviceName);
+    final updated = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Nome dispositivo'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(
+            labelText: 'Nome visibile nei backup cloud',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Annulla'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(controller.text.trim()),
+            child: const Text('Salva'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (updated == null || updated.isEmpty) return;
+    await ref.read(deviceIdentityProvider.notifier).setName(updated);
+  }
+
+  Future<void> _saveRoutinesToCloud() async {
+    setState(() => _cloudBusy = true);
+    try {
+      final saved =
+          await ref.read(cloudRoutinesControllerProvider).saveCurrentDevice();
+      _showSnack(
+        'Salvate ${saved.pairCount} coppie su Hestia per "${saved.deviceName}".',
+      );
+    } on HestiaException catch (err) {
+      _showSnack(err.toString());
+    } on Object catch (err) {
+      _showSnack('Salvataggio cloud non riuscito: $err');
+    } finally {
+      if (mounted) setState(() => _cloudBusy = false);
+    }
+  }
+
+  Future<void> _openCloudRestoreSheet() async {
+    setState(() => _cloudBusy = true);
+    List<DeviceRoutineBackup> devices;
+    try {
+      devices = await ref.read(cloudRoutinesControllerProvider).listDevices();
+    } on HestiaException catch (err) {
+      _showSnack(err.toString());
+      if (mounted) setState(() => _cloudBusy = false);
+      return;
+    } on Object catch (err) {
+      _showSnack('Recupero elenco dispositivi non riuscito: $err');
+      if (mounted) setState(() => _cloudBusy = false);
+      return;
+    } finally {
+      if (mounted) setState(() => _cloudBusy = false);
+    }
+
+    if (!mounted) return;
+    await showAmphionSheet<void>(
+      context,
+      title: 'Dispositivi salvati',
+      scrollable: true,
+      builder: (sheetContext) {
+        if (devices.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.all(24),
+            child: KEmpty(
+              compact: true,
+              icon: LucideIcons.cloudOff,
+              title: 'Nessun backup cloud',
+              message:
+                  'Salva le routine da un dispositivo per ritrovarle qui.',
+            ),
+          );
+        }
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            final tokens = context.tokens;
+            return ListView.separated(
+              shrinkWrap: true,
+              padding: const EdgeInsets.all(16),
+              itemCount: devices.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                final backup = devices[index];
+                final date = DateFormat('dd/MM/yyyy HH:mm')
+                    .format(backup.updatedAt.toLocal());
+                return KCard(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            LucideIcons.smartphone,
+                            size: 18,
+                            color: context.colors.primary,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              backup.deviceName,
+                              style: AmphionType.title(14.5, weight: 700),
+                            ),
+                          ),
+                          Text(
+                            '${backup.pairCount} coppie',
+                            style: AmphionType.label(
+                              size: 12,
+                              color: tokens.muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Aggiornato: $date',
+                        style: AmphionType.body(12, color: tokens.muted),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: KButton(
+                              label: 'Ripristina',
+                              icon: LucideIcons.download,
+                              height: 42,
+                              onPressed: () async {
+                                try {
+                                  final result = await ref
+                                      .read(cloudRoutinesControllerProvider)
+                                      .restoreBackup(backup);
+                                  if (sheetContext.mounted) {
+                                    Navigator.of(sheetContext).pop();
+                                  }
+                                  final msg = StringBuffer(
+                                    'Ripristinate ${result.pairs.length} coppie da "${backup.deviceName}".',
+                                  );
+                                  if (result.missingEmails.isNotEmpty) {
+                                    msg.write(
+                                      ' Collega prima Google Drive per: ${result.missingEmails.join(", ")}.',
+                                    );
+                                  }
+                                  _showSnack(msg.toString());
+                                } on Object catch (err) {
+                                  _showSnack('Ripristino non riuscito: $err');
+                                }
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          KIconAction(
+                            icon: LucideIcons.trash2,
+                            size: 42,
+                            tooltip: 'Elimina backup',
+                            onPressed: () async {
+                              try {
+                                await ref
+                                    .read(cloudRoutinesControllerProvider)
+                                    .deleteDevice(backup.deviceId);
+                                setSheetState(() {
+                                  devices = devices
+                                      .where(
+                                        (d) => d.deviceId != backup.deviceId,
+                                      )
+                                      .toList();
+                                });
+                              } on Object catch (err) {
+                                _showSnack('Eliminazione non riuscita: $err');
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
+    );
   }
 
   Future<void> _connectGoogleAccount({String? reconnectEmail}) async {
@@ -167,8 +519,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
       final jsonText = exportPairsToJson(pairs);
       final bytes = utf8.encode(jsonText);
       final savedUri = await FilePicker.saveFile(
-        dialogTitle: 'Esporta configurazione Ponte',
-        fileName: 'ponte-config.json',
+        dialogTitle: 'Esporta configurazione Amphion',
+        fileName: 'amphion-config.json',
         bytes: bytes,
       );
       if (!mounted) return;
@@ -242,6 +594,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final hestiaConfig = ref.watch(hestiaConfigProvider);
+    final hestiaSession = ref.watch(hestiaSessionProvider);
+    final deviceIdentity = ref.watch(deviceIdentityProvider);
     final accounts =
         ref.watch(accountsProvider).value ?? const <DriveAccountInfo>[];
     final themeMode = ref.watch(themeModeProvider);
@@ -260,8 +615,162 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
         children: [
+          const KSection('Account Amphion (Hestia)'),
+          if (!hestiaConfig.isConfigured)
+            KCard(
+              color: tokens.warning.withValues(alpha: 0.12),
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(LucideIcons.serverOff, size: 18, color: tokens.warning),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Hestia non è configurato in questa build. Compila con '
+                      '--dart-define=BACKEND_URL=... e --dart-define=BACKEND_ANON_KEY=... '
+                      'per abilitare login e salvataggio cloud delle routine.',
+                      style: AmphionType.body(12.5, color: tokens.muted),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else if (hestiaSession != null)
+            KGroup(
+              children: [
+                KTile(
+                  icon: LucideIcons.userCheck,
+                  tint: tokens.success,
+                  title: hestiaSession.user.email,
+                  subtitle: 'Sessione attiva su Hestia',
+                  trailing: TextButton(
+                    onPressed: _hestiaBusy ? null : _hestiaSignOut,
+                    child: const Text('Esci'),
+                  ),
+                ),
+                KTile(
+                  icon: LucideIcons.keyRound,
+                  title: 'Cambia password',
+                  subtitle: 'Aggiorna la password dell\'account Amphion.',
+                  onTap: _hestiaBusy ? null : _hestiaChangePassword,
+                  trailing: Icon(
+                    LucideIcons.chevronRight,
+                    size: 17,
+                    color: tokens.muted,
+                  ),
+                ),
+              ],
+            )
+          else
+            KCard(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    controller: _emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    decoration: const InputDecoration(
+                      labelText: 'Email',
+                      prefixIcon: Icon(LucideIcons.mail, size: 18),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _passwordController,
+                    obscureText: true,
+                    autofillHints: const [AutofillHints.password],
+                    decoration: const InputDecoration(
+                      labelText: 'Password',
+                      prefixIcon: Icon(LucideIcons.lock, size: 18),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: _hestiaBusy ? null : _hestiaRecoverPassword,
+                      child: const Text('Password dimenticata?'),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  KButton(
+                    label: 'Accedi',
+                    icon: LucideIcons.logIn,
+                    expand: true,
+                    busy: _hestiaBusy,
+                    onPressed: _hestiaBusy ? null : _hestiaSignIn,
+                  ),
+                  const SizedBox(height: 8),
+                  KGhostButton(
+                    label: 'Crea account',
+                    icon: LucideIcons.userPlus,
+                    expand: true,
+                    onPressed: _hestiaBusy ? null : _hestiaSignUp,
+                  ),
+                  const SizedBox(height: 14),
+                  Divider(height: 1, color: tokens.line),
+                  const SizedBox(height: 12),
+                  KGhostButton(
+                    label: 'Continua con Google',
+                    icon: LucideIcons.globe,
+                    expand: true,
+                    onPressed: _hestiaBusy ? null : _hestiaSignInWithGoogle,
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 22),
+          const KSection('Routine sul cloud (per dispositivo)'),
+          KGroup(
+            children: [
+              KTile(
+                icon: LucideIcons.smartphone,
+                title: deviceIdentity.deviceName,
+                subtitle: 'ID dispositivo: ${deviceIdentity.shortId}',
+                onTap: () => _editDeviceName(deviceIdentity),
+                trailing: Icon(
+                  LucideIcons.pencil,
+                  size: 16,
+                  color: tokens.muted,
+                ),
+              ),
+              KTile(
+                icon: LucideIcons.cloudUpload,
+                tint: context.colors.primary,
+                title: 'Salva routine su Hestia',
+                subtitle:
+                    'Carica le coppie locali associate a questo dispositivo (senza segreti).',
+                onTap: _cloudBusy || !hestiaConfig.isConfigured
+                    ? null
+                    : _saveRoutinesToCloud,
+                trailing: Icon(
+                  LucideIcons.chevronRight,
+                  size: 17,
+                  color: tokens.muted,
+                ),
+              ),
+              KTile(
+                icon: LucideIcons.cloudDownload,
+                title: 'Recupera da un dispositivo',
+                subtitle:
+                    'Scegli un dispositivo salvato sul tuo account Hestia.',
+                onTap: _cloudBusy || !hestiaConfig.isConfigured
+                    ? null
+                    : _openCloudRestoreSheet,
+                trailing: Icon(
+                  LucideIcons.chevronRight,
+                  size: 17,
+                  color: tokens.muted,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 22),
           KSection(
-            'Account Google',
+            'Google Drive',
             trailing: TextButton.icon(
               onPressed: _authBusy ? null : () => _connectGoogleAccount(),
               icon: const Icon(LucideIcons.plus, size: 15),
@@ -272,11 +781,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
             KCard(
               child: KEmpty(
                 compact: true,
-                icon: LucideIcons.userPlus,
-                title: 'Nessun account collegato',
-                message: 'Collega un account Google per sincronizzare Drive.',
+                icon: LucideIcons.hardDrive,
+                title: 'Nessun Google Drive collegato',
+                message:
+                    'Collega uno o più account Google per sfogliare e sincronizzare le cartelle Drive.',
                 action: KButton(
-                  label: 'Collega Google',
+                  label: 'Collega Google Drive',
                   icon: LucideIcons.logIn,
                   busy: _authBusy,
                   onPressed: _authBusy ? null : () => _connectGoogleAccount(),
@@ -432,15 +942,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     Expanded(
                       child: Text(
                         'OAuth in modalità Testing (7 giorni)',
-                        style: PonteType.title(14, weight: 700),
+                        style: AmphionType.title(14, weight: 700),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Se il progetto Google Cloud non è pubblicato in produzione, le autorizzazioni OAuth possono scadere ogni 7 giorni. In quel caso Ponte segnala l\'account e basta toccare "Ricollega".',
-                  style: PonteType.body(12.5, color: tokens.muted),
+                  'Se il progetto Google Cloud non è pubblicato in produzione, le autorizzazioni OAuth possono scadere ogni 7 giorni. In quel caso Amphion segnala l\'account e basta toccare "Ricollega".',
+                  style: AmphionType.body(12.5, color: tokens.muted),
                 ),
                 const SizedBox(height: 14),
                 Row(
@@ -454,15 +964,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     Expanded(
                       child: Text(
                         'Distribuzione sideload e storage',
-                        style: PonteType.title(14, weight: 700),
+                        style: AmphionType.title(14, weight: 700),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Ponte è pensato per installazione diretta (sideload) perché utilizza MANAGE_EXTERNAL_STORAGE per sincronizzare cartelle arbitrarie del dispositivo senza passare dal framework SAF.',
-                  style: PonteType.body(12.5, color: tokens.muted),
+                  'Amphion è pensato per installazione diretta (sideload) perché utilizza MANAGE_EXTERNAL_STORAGE per sincronizzare cartelle arbitrarie del dispositivo senza passare dal framework SAF.',
+                  style: AmphionType.body(12.5, color: tokens.muted),
                 ),
               ],
             ),

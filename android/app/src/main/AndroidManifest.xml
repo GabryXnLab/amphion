@@ -16,7 +16,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="Ponte"
+        android:label="Amphion"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

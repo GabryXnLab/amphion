@@ -362,7 +362,7 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
                   Expanded(
                     child: Text(
                       _validationError!,
-                      style: PonteType.body(12.5, color: tokens.danger),
+                      style: AmphionType.body(12.5, color: tokens.danger),
                     ),
                   ),
                 ],
@@ -388,7 +388,7 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
                 if (accounts.isEmpty)
                   Text(
                     'Nessun account Google collegato. Aggiungilo da Impostazioni.',
-                    style: PonteType.body(12.5, color: tokens.warning),
+                    style: AmphionType.body(12.5, color: tokens.warning),
                   )
                 else
                   DropdownButtonFormField<String>(
@@ -421,10 +421,10 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
                 const SizedBox(height: 8),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text('Coppia attiva', style: PonteType.title(14.5)),
+                  title: Text('Coppia attiva', style: AmphionType.title(14.5)),
                   subtitle: Text(
                     'Includi nelle sincronizzazioni automatiche e manuali globali.',
-                    style: PonteType.body(12, color: tokens.muted),
+                    style: AmphionType.body(12, color: tokens.muted),
                   ),
                   value: _enabled,
                   onChanged: (value) => setState(() => _enabled = value),
@@ -506,30 +506,30 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
               children: [
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text('Ignora file nascosti', style: PonteType.title(14)),
+                  title: Text('Ignora file nascosti', style: AmphionType.title(14)),
                   subtitle: Text(
                     'Esclude file e cartelle che iniziano con "."',
-                    style: PonteType.body(12, color: tokens.muted),
+                    style: AmphionType.body(12, color: tokens.muted),
                   ),
                   value: _skipHidden,
                   onChanged: (v) => setState(() => _skipHidden = v),
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text('Rispetta .nomedia', style: PonteType.title(14)),
+                  title: Text('Rispetta .nomedia', style: AmphionType.title(14)),
                   subtitle: Text(
                     'Salta le cartelle marcate con .nomedia.',
-                    style: PonteType.body(12, color: tokens.muted),
+                    style: AmphionType.body(12, color: tokens.muted),
                   ),
                   value: _respectNomedia,
                   onChanged: (v) => setState(() => _respectNomedia = v),
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text('Escludi Google Docs', style: PonteType.title(14)),
+                  title: Text('Escludi Google Docs', style: AmphionType.title(14)),
                   subtitle: Text(
                     'Ignora Docs, Sheets e Slides non binari.',
-                    style: PonteType.body(12, color: tokens.muted),
+                    style: AmphionType.body(12, color: tokens.muted),
                   ),
                   value: _skipGoogleDocs,
                   onChanged: (v) => setState(() => _skipGoogleDocs = v),
@@ -608,24 +608,24 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
               children: [
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text('Solo Wi-Fi', style: PonteType.title(14)),
+                  title: Text('Solo Wi-Fi', style: AmphionType.title(14)),
                   value: _wifiOnly,
                   onChanged: (v) => setState(() => _wifiOnly = v),
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text('Solo in carica', style: PonteType.title(14)),
+                  title: Text('Solo in carica', style: AmphionType.title(14)),
                   value: _chargingOnly,
                   onChanged: (v) => setState(() => _chargingOnly = v),
                 ),
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    Text('Batteria minima', style: PonteType.title(14)),
+                    Text('Batteria minima', style: AmphionType.title(14)),
                     const Spacer(),
                     Text(
                       '$_minBatteryPercent%',
-                      style: PonteType.figure(14, color: tokens.muted),
+                      style: AmphionType.figure(14, color: tokens.muted),
                     ),
                   ],
                 ),
@@ -648,10 +648,10 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
                 const SizedBox(height: 10),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text('Cestino locale', style: PonteType.title(14)),
+                  title: Text('Cestino locale', style: AmphionType.title(14)),
                   subtitle: Text(
-                    'Sposta i file eliminati in .ponte-trash invece di cancellarli subito.',
-                    style: PonteType.body(12, color: tokens.muted),
+                    'Sposta i file eliminati in .amphion-trash invece di cancellarli subito.',
+                    style: AmphionType.body(12, color: tokens.muted),
                   ),
                   value: _useLocalTrash,
                   onChanged: (v) => setState(() => _useLocalTrash = v),
@@ -669,12 +669,12 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
                 const SizedBox(height: 14),
                 Text(
                   'Kill switch anti-eliminazione',
-                  style: PonteType.title(14, weight: 700),
+                  style: AmphionType.title(14, weight: 700),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Blocca la sincronizzazione se le eliminazioni superano una di queste soglie.',
-                  style: PonteType.body(12, color: tokens.muted),
+                  style: AmphionType.body(12, color: tokens.muted),
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -710,10 +710,10 @@ class _PairEditorScreenState extends ConsumerState<PairEditorScreen> {
               padding: const EdgeInsets.all(16),
               child: SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text('Assume identical', style: PonteType.title(14.5)),
+                title: Text('Assume identical', style: AmphionType.title(14.5)),
                 subtitle: Text(
                   'Se le due cartelle sono già identiche, registra solo lo stato base senza trasferire file al primo avvio.',
-                  style: PonteType.body(12, color: tokens.muted),
+                  style: AmphionType.body(12, color: tokens.muted),
                 ),
                 value: _assumeIdentical,
                 onChanged: (v) => setState(() => _assumeIdentical = v),
@@ -800,7 +800,7 @@ class _RadioOptionRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: PonteType.title(
+                    style: AmphionType.title(
                       14,
                       weight: selected ? 700 : 600,
                       color: selected ? scheme.onSurface : scheme.onSurface,
@@ -809,7 +809,7 @@ class _RadioOptionRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: PonteType.body(12, color: tokens.muted),
+                    style: AmphionType.body(12, color: tokens.muted),
                   ),
                 ],
               ),

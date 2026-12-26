@@ -53,9 +53,9 @@ class PathFilter {
     final normalized = normalizeRelativePath(relativePath);
     if (normalized.isEmpty) return null;
 
-    // 1. I percorsi interni di Ponte sono sempre esclusi.
-    if (isReservedPontePath(normalized)) {
-      return 'Percorso riservato Ponte (.ponte-*)';
+    // 1. I percorsi interni di Amphion sono sempre esclusi.
+    if (isReservedAmphionPath(normalized)) {
+      return 'Percorso riservato Amphion (.amphion-*)';
     }
 
     // 2. Documenti nativi Google (escluse le cartelle).

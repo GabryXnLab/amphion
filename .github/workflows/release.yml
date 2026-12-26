@@ -59,12 +59,12 @@ jobs:
       contents: write
     env:
       VERSION: ${{ needs.version.outputs.version }}
-      APP: ponte
+      APP: amphion
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: ponte-*-release*-${{ github.sha }}
+          pattern: amphion-*-release*-${{ github.sha }}
           merge-multiple: true
           path: dist
       - name: Firma e impronte
@@ -101,5 +101,5 @@ jobs:
       - name: Release
         run: |
           gh release create "v$VERSION" out/* \
-            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Ponte $VERSION" \
+            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Amphion $VERSION" \
             --notes-file notes.md --generate-notes

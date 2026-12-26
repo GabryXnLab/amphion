@@ -1,4 +1,4 @@
-package dev.local.ponte
+package dev.local.amphion
 
 import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
@@ -240,13 +240,13 @@ class SyncWorker(context: Context, parameters: WorkerParameters) :
     }
 
     companion object {
-        const val PROGRESS_CHANNEL = "ponte/sync-progress"
+        const val PROGRESS_CHANNEL = "amphion/sync-progress"
         private const val ENTRYPOINT = "backgroundSyncMain"
-        private const val NOTIFICATION_CHANNEL = "ponte_sync"
+        private const val NOTIFICATION_CHANNEL = "amphion_sync"
         private const val NOTIFICATION_ID = 1001
-        private const val ACTION_CANCEL = "dev.local.ponte.ACTION_CANCEL_SYNC"
+        private const val ACTION_CANCEL = "dev.local.amphion.ACTION_CANCEL_SYNC"
         private const val DEFAULT_TITLE = "Sincronizzazione con Drive"
-        private const val DEFAULT_TEXT = "Ponte sta allineando le cartelle..."
+        private const val DEFAULT_TEXT = "Amphion sta allineando le cartelle..."
 
         @Volatile
         private var activeWorker: SyncWorker? = null

@@ -82,7 +82,7 @@ class _HistoryTab extends ConsumerWidget {
     final runDbId = int.tryParse(run.runId);
     final db = ref.read(databaseProvider);
 
-    await showPonteSheet<void>(
+    await showAmphionSheet<void>(
       context,
       title: 'Log · $pairName',
       scrollable: true,
@@ -155,7 +155,7 @@ class _HistoryTab extends ConsumerWidget {
                                       log.path ?? log.action ?? log.level,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: PonteType.label(
+                                      style: AmphionType.label(
                                         size: 12.5,
                                         color: context.colors.onSurface,
                                       ),
@@ -164,7 +164,7 @@ class _HistoryTab extends ConsumerWidget {
                                   const SizedBox(width: 8),
                                   Text(
                                     timeFmt.format(log.createdAt.toLocal()),
-                                    style: PonteType.figure(
+                                    style: AmphionType.figure(
                                       11,
                                       color: tokens.muted,
                                     ),
@@ -174,7 +174,7 @@ class _HistoryTab extends ConsumerWidget {
                               const SizedBox(height: 3),
                               Text(
                                 log.message,
-                                style: PonteType.body(
+                                style: AmphionType.body(
                                   12,
                                   color: tokens.muted,
                                 ),
@@ -264,7 +264,7 @@ class _HistoryTab extends ConsumerWidget {
                         pairName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: PonteType.title(15, weight: 700),
+                        style: AmphionType.title(15, weight: 700),
                       ),
                     ),
                     if (run.isDryRun) ...[
@@ -273,14 +273,14 @@ class _HistoryTab extends ConsumerWidget {
                     ],
                     Text(
                       statusText,
-                      style: PonteType.label(size: 11.5, color: color),
+                      style: AmphionType.label(size: 11.5, color: color),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
                   dateFmt.format(run.startedAt.toLocal()),
-                  style: PonteType.body(12, color: tokens.muted),
+                  style: AmphionType.body(12, color: tokens.muted),
                 ),
                 const SizedBox(height: 12),
                 KFigureRow(
@@ -318,7 +318,7 @@ class _HistoryTab extends ConsumerWidget {
                     run.errorSummary!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: PonteType.body(12, color: tokens.danger),
+                    style: AmphionType.body(12, color: tokens.danger),
                   ),
                 ],
               ],
@@ -410,7 +410,7 @@ class _ConflictsTab extends ConsumerWidget {
                         conflict.relativePath,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: PonteType.title(14.5, weight: 700),
+                        style: AmphionType.title(14.5, weight: 700),
                       ),
                     ),
                   ],
@@ -418,7 +418,7 @@ class _ConflictsTab extends ConsumerWidget {
                 const SizedBox(height: 4),
                 Text(
                   pairName,
-                  style: PonteType.body(12, color: tokens.muted),
+                  style: AmphionType.body(12, color: tokens.muted),
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -546,19 +546,19 @@ class _ConflictSideBox extends StatelessWidget {
             children: [
               Icon(icon, size: 13.5, color: tokens.muted),
               const SizedBox(width: 6),
-              Text(title, style: PonteType.label(size: 12)),
+              Text(title, style: AmphionType.label(size: 12)),
             ],
           ),
           const SizedBox(height: 6),
-          Text(sizeText, style: PonteType.title(13.5, weight: 700)),
+          Text(sizeText, style: AmphionType.title(13.5, weight: 700)),
           const SizedBox(height: 2),
-          Text(dateText, style: PonteType.body(11.5, color: tokens.muted)),
+          Text(dateText, style: AmphionType.body(11.5, color: tokens.muted)),
           const SizedBox(height: 2),
           Text(
             'md5 $hashText',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: PonteType.body(11, color: tokens.muted),
+            style: AmphionType.body(11, color: tokens.muted),
           ),
         ],
       ),

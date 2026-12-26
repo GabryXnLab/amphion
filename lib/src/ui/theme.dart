@@ -28,8 +28,8 @@ const Color _lineLight = Color(0xFFE2E2E8);
 
 /// I colori che non stanno nella `ColorScheme` e che servono ovunque: il
 /// grigio del testo secondario e i quattro colori di significato.
-class PonteTokens extends ThemeExtension<PonteTokens> {
-  const PonteTokens({
+class AmphionTokens extends ThemeExtension<AmphionTokens> {
+  const AmphionTokens({
     required this.muted,
     required this.line,
     required this.success,
@@ -38,7 +38,7 @@ class PonteTokens extends ThemeExtension<PonteTokens> {
     required this.info,
   });
 
-  static const dark = PonteTokens(
+  static const dark = AmphionTokens(
     muted: Color(0xFF8E8E98),
     line: _lineDark,
     success: Color(0xFF22C55E),
@@ -47,7 +47,7 @@ class PonteTokens extends ThemeExtension<PonteTokens> {
     info: Color(0xFF38BDF8),
   );
 
-  static const light = PonteTokens(
+  static const light = AmphionTokens(
     muted: Color(0xFF6B6B75),
     line: _lineLight,
     success: Color(0xFF16A34A),
@@ -64,7 +64,7 @@ class PonteTokens extends ThemeExtension<PonteTokens> {
   final Color info;
 
   @override
-  PonteTokens copyWith({
+  AmphionTokens copyWith({
     Color? muted,
     Color? line,
     Color? success,
@@ -72,7 +72,7 @@ class PonteTokens extends ThemeExtension<PonteTokens> {
     Color? danger,
     Color? info,
   }) =>
-      PonteTokens(
+      AmphionTokens(
         muted: muted ?? this.muted,
         line: line ?? this.line,
         success: success ?? this.success,
@@ -82,9 +82,9 @@ class PonteTokens extends ThemeExtension<PonteTokens> {
       );
 
   @override
-  PonteTokens lerp(ThemeExtension<PonteTokens>? other, double t) {
-    if (other is! PonteTokens) return this;
-    return PonteTokens(
+  AmphionTokens lerp(ThemeExtension<AmphionTokens>? other, double t) {
+    if (other is! AmphionTokens) return this;
+    return AmphionTokens(
       muted: Color.lerp(muted, other.muted, t)!,
       line: Color.lerp(line, other.line, t)!,
       success: Color.lerp(success, other.success, t)!,
@@ -95,15 +95,15 @@ class PonteTokens extends ThemeExtension<PonteTokens> {
   }
 }
 
-extension PonteThemeX on BuildContext {
-  PonteTokens get tokens => Theme.of(this).extension<PonteTokens>()!;
+extension AmphionThemeX on BuildContext {
+  AmphionTokens get tokens => Theme.of(this).extension<AmphionTokens>()!;
   ColorScheme get colors => Theme.of(this).colorScheme;
 }
 
 /// La tipografia dell'app. Un solo carattere, spaziatura negativa sui titoli:
 /// è quello che fa sembrare compatto un elenco lungo.
-class PonteType {
-  const PonteType._();
+class AmphionType {
+  const AmphionType._();
 
   static const family = 'Figtree';
 
@@ -170,10 +170,10 @@ class PonteType {
 /// [source] è il colore d'accento del sistema (es. da `dynamic_color`),
 /// quando la piattaforma lo offre: entra come accento e non come tinta delle
 /// superfici.
-ThemeData ponteTheme(Brightness brightness, [Color? source]) {
+ThemeData amphionTheme(Brightness brightness, [Color? source]) {
   final dark = brightness == Brightness.dark;
   final accent = _adapt(source ?? _seed, dark);
-  final tokens = dark ? PonteTokens.dark : PonteTokens.light;
+  final tokens = dark ? AmphionTokens.dark : AmphionTokens.light;
 
   final scheme = ColorScheme.fromSeed(
     seedColor: accent,
@@ -197,7 +197,7 @@ ThemeData ponteTheme(Brightness brightness, [Color? source]) {
   return ThemeData(
     brightness: brightness,
     colorScheme: scheme,
-    fontFamily: PonteType.family,
+    fontFamily: AmphionType.family,
     textTheme: text,
     scaffoldBackgroundColor: scheme.surface,
     // Niente onda d'inchiostro: il riscontro al tocco lo dà la scala dei
@@ -212,7 +212,7 @@ ThemeData ponteTheme(Brightness brightness, [Color? source]) {
       elevation: 0,
       centerTitle: false,
       foregroundColor: scheme.onSurface,
-      titleTextStyle: PonteType.display(23, color: scheme.onSurface),
+      titleTextStyle: AmphionType.display(23, color: scheme.onSurface),
     ),
     cardTheme: CardThemeData(
       clipBehavior: Clip.antiAlias,
@@ -233,12 +233,12 @@ ThemeData ponteTheme(Brightness brightness, [Color? source]) {
       backgroundColor: scheme.surfaceContainerHigh,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-      titleTextStyle: PonteType.display(20, color: scheme.onSurface),
+      titleTextStyle: AmphionType.display(20, color: scheme.onSurface),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: scheme.surfaceContainerHighest,
-      contentTextStyle: PonteType.body(13.5, color: scheme.onSurface),
+      contentTextStyle: AmphionType.body(13.5, color: scheme.onSurface),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     filledButtonTheme: FilledButtonThemeData(style: _button(scheme, text)),
@@ -252,7 +252,7 @@ ThemeData ponteTheme(Brightness brightness, [Color? source]) {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: scheme.primary,
-        textStyle: PonteType.label(size: 14),
+        textStyle: AmphionType.label(size: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     ),
@@ -268,7 +268,7 @@ ThemeData ponteTheme(Brightness brightness, [Color? source]) {
       backgroundColor: scheme.surfaceContainerHigh,
       selectedColor: scheme.primary.withValues(alpha: 0.22),
       showCheckmark: false,
-      labelStyle: PonteType.label(size: 13, color: scheme.onSurface),
+      labelStyle: AmphionType.label(size: 13, color: scheme.onSurface),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
@@ -278,12 +278,12 @@ ThemeData ponteTheme(Brightness brightness, [Color? source]) {
       shape: WidgetStatePropertyAll(
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
-      textStyle: WidgetStatePropertyAll(PonteType.body(14)),
+      textStyle: WidgetStatePropertyAll(AmphionType.body(14)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: scheme.surfaceContainerHigh,
-      hintStyle: PonteType.body(14, color: tokens.muted),
+      hintStyle: AmphionType.body(14, color: tokens.muted),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -300,8 +300,8 @@ ThemeData ponteTheme(Brightness brightness, [Color? source]) {
     ),
     listTileTheme: ListTileThemeData(
       iconColor: tokens.muted,
-      titleTextStyle: PonteType.title(14.5, color: scheme.onSurface),
-      subtitleTextStyle: PonteType.body(12.5, color: tokens.muted),
+      titleTextStyle: AmphionType.title(14.5, color: scheme.onSurface),
+      subtitleTextStyle: AmphionType.body(12.5, color: tokens.muted),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
     switchTheme: SwitchThemeData(
@@ -335,7 +335,7 @@ ThemeData ponteTheme(Brightness brightness, [Color? source]) {
         color: scheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(10),
       ),
-      textStyle: PonteType.label(size: 12, color: scheme.onSurface),
+      textStyle: AmphionType.label(size: 12, color: scheme.onSurface),
     ),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
@@ -365,25 +365,25 @@ ButtonStyle _button(ColorScheme scheme, TextTheme text) => ButtonStyle(
       shape: WidgetStatePropertyAll(
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
-      textStyle: WidgetStatePropertyAll(PonteType.title(15, weight: 700)),
+      textStyle: WidgetStatePropertyAll(AmphionType.title(15, weight: 700)),
     );
 
 TextTheme _typography(Color onSurface, Color muted) => TextTheme(
-      displayLarge: PonteType.display(40, color: onSurface),
-      displayMedium: PonteType.display(34, color: onSurface),
-      displaySmall: PonteType.display(28, color: onSurface),
-      headlineLarge: PonteType.display(26, color: onSurface),
-      headlineMedium: PonteType.display(23, color: onSurface),
-      headlineSmall: PonteType.display(20, color: onSurface),
-      titleLarge: PonteType.title(18, color: onSurface, weight: 700),
-      titleMedium: PonteType.title(15.5, color: onSurface, weight: 600),
-      titleSmall: PonteType.title(13.5, color: onSurface, weight: 600),
-      bodyLarge: PonteType.body(15, color: onSurface),
-      bodyMedium: PonteType.body(13.5, color: onSurface),
-      bodySmall: PonteType.body(12.5, color: muted),
-      labelLarge: PonteType.label(size: 14, color: onSurface),
-      labelMedium: PonteType.label(size: 12.5, color: muted),
-      labelSmall: PonteType.label(size: 11.5, color: muted),
+      displayLarge: AmphionType.display(40, color: onSurface),
+      displayMedium: AmphionType.display(34, color: onSurface),
+      displaySmall: AmphionType.display(28, color: onSurface),
+      headlineLarge: AmphionType.display(26, color: onSurface),
+      headlineMedium: AmphionType.display(23, color: onSurface),
+      headlineSmall: AmphionType.display(20, color: onSurface),
+      titleLarge: AmphionType.title(18, color: onSurface, weight: 700),
+      titleMedium: AmphionType.title(15.5, color: onSurface, weight: 600),
+      titleSmall: AmphionType.title(13.5, color: onSurface, weight: 600),
+      bodyLarge: AmphionType.body(15, color: onSurface),
+      bodyMedium: AmphionType.body(13.5, color: onSurface),
+      bodySmall: AmphionType.body(12.5, color: muted),
+      labelLarge: AmphionType.label(size: 14, color: onSurface),
+      labelMedium: AmphionType.label(size: 12.5, color: muted),
+      labelSmall: AmphionType.label(size: 11.5, color: muted),
     );
 
 /// Il colore di un'etichetta — cartella, estensione, regola, stato — ricavato

@@ -1,4 +1,4 @@
-# CLAUDE.md — Ponte
+# CLAUDE.md — Amphion
 
 App Flutter/Dart di sincronizzazione bidirezionale dispositivo ↔ Google Drive, con design system ripreso da `kagami` e CI basata sui template di `build-kit`.
 
@@ -10,8 +10,8 @@ App Flutter/Dart di sincronizzazione bidirezionale dispositivo ↔ Google Drive,
 - **`build.yaml`**: mantenere `store_date_time_values_as_text: true` per Drift (date ISO-8601 UTC).
 - **Drift**: usare `DriftNativeOptions(shareAcrossIsolates: true)` con `WAL`, `busy_timeout = 5000`, `foreign_keys = ON`.
 - **WorkManager Android**: `androidx.work:work-runtime:2.10.2` (gestisce `onTimeout` per quota `dataSync` 6h/24h su Android 15/16) e `SystemForegroundService` con `foregroundServiceType="dataSync"`.
-- **Design**: font `Figtree`, sole icone `lucide_icons_flutter` (mai `Icons.*` misti), token `PonteTokens` / `PonteType` in `lib/src/ui/theme.dart`.
-- **Sicurezza sync**: tre stati sulla radice (`present`/`absent`/`unknown`); `.ponte-*` sempre escluso; kill switch sulle cancellazioni massive; mai `files.delete` permanente quando basta `trashed = true`.
+- **Design**: font `Figtree`, sole icone `lucide_icons_flutter` (mai `Icons.*` misti), token `AmphionTokens` / `AmphionType` in `lib/src/ui/theme.dart`.
+- **Sicurezza sync**: tre stati sulla radice (`present`/`absent`/`unknown`); `.amphion-*` sempre escluso; kill switch sulle cancellazioni massive; mai `files.delete` permanente quando basta `trashed = true`.
 - **Auth**: `google_sign_in` v7 via `GoogleSignInPlatform.instance.clientAuthorizationTokensForScopes` (Play Services non espone refresh token).
 - **Convenzioni**: identificatori in inglese; UI, commenti, docs e commit in italiano. Nessun segreto (`google-services.json`, `key.properties`) in git.
 

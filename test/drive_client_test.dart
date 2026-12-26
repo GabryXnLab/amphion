@@ -4,9 +4,9 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ponte/src/core/result.dart';
-import 'package:ponte/src/drive/drive_client.dart';
-import 'package:ponte/src/drive/drive_models.dart';
+import 'package:amphion/src/core/result.dart';
+import 'package:amphion/src/drive/drive_client.dart';
+import 'package:amphion/src/drive/drive_models.dart';
 
 Future<void> _sendJson(
   HttpResponse response,

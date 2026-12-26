@@ -1,31 +1,31 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ponte/src/core/filters.dart';
-import 'package:ponte/src/core/models.dart';
+import 'package:amphion/src/core/filters.dart';
+import 'package:amphion/src/core/models.dart';
 
 void main() {
-  group('PathFilter - percorsi riservati Ponte', () {
-    test('esclude sempre .ponte-* anche con skipHidden: false', () {
+  group('PathFilter - percorsi riservati Amphion', () {
+    test('esclude sempre .amphion-* anche con skipHidden: false', () {
       final filter = PathFilter(const SyncFilter(skipHidden: false));
 
       expect(
-        filter.isExcluded('.ponte-trash', isDir: true),
+        filter.isExcluded('.amphion-trash', isDir: true),
         isTrue,
       );
       expect(
-        filter.isExcluded('.ponte-trash/2026-12-26/foto.jpg', isDir: false),
+        filter.isExcluded('.amphion-trash/2026-12-26/foto.jpg', isDir: false),
         isTrue,
       );
       expect(
-        filter.isExcluded('.ponte-sync.lock', isDir: false),
+        filter.isExcluded('.amphion-sync.lock', isDir: false),
         isTrue,
       );
       expect(
-        filter.isExcluded('sottocartella/.ponte-tmp/dati.bin', isDir: false),
+        filter.isExcluded('sottocartella/.amphion-tmp/dati.bin', isDir: false),
         isTrue,
       );
       expect(
-        filter.filterReason('.ponte-sync.lock', isDir: false),
-        contains('.ponte-*'),
+        filter.filterReason('.amphion-sync.lock', isDir: false),
+        contains('.amphion-*'),
       );
     });
   });

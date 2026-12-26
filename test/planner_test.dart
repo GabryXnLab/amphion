@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ponte/src/core/models.dart';
-import 'package:ponte/src/core/result.dart';
-import 'package:ponte/src/sync/planner.dart';
+import 'package:amphion/src/core/models.dart';
+import 'package:amphion/src/core/result.dart';
+import 'package:amphion/src/sync/planner.dart';
 
 SyncPairConfig _makePair({
   SyncMode mode = SyncMode.twoWay,
@@ -157,7 +157,7 @@ void main() {
       expect(plan.deletionsLocal, isEmpty);
     });
 
-    test('skipHidden: false non sincronizza mai .ponte-trash/ o .ponte-sync.lock', () {
+    test('skipHidden: false non sincronizza mai .amphion-trash/ o .amphion-sync.lock', () {
       final plan = computeSyncPlan(
         pair: _makePair(
           mode: SyncMode.twoWay,
@@ -166,8 +166,8 @@ void main() {
         local: LocalScanResult(
           rootState: ReadState.present,
           entries: [
-            _localFile('.ponte-trash/2026-12-26/vecchio.txt'),
-            _localFile('.ponte-sync.lock'),
+            _localFile('.amphion-trash/2026-12-26/vecchio.txt'),
+            _localFile('.amphion-sync.lock'),
             _localFile('.env'),
           ],
         ),

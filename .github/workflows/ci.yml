@@ -130,6 +130,6 @@ jobs:
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: ponte-${{ env.BUILD_MODE }}
+          name: amphion-${{ env.BUILD_MODE }}
           path: build/app/outputs/flutter-apk/app*-${{ env.BUILD_MODE }}.apk
           if-no-files-found: error

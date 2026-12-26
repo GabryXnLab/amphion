@@ -10,7 +10,7 @@ const int fat32TimestampToleranceMs = 2000;
 ///
 /// Confronta [local], [remote] e lo stato base [baseEntries] applicando:
 /// - protezione a tre stati sulle radici (`present`/`absent`/`unknown`);
-/// - esclusione rigorosa di filtri, `.nomedia`, `.ponte-*` e Google Docs;
+/// - esclusione rigorosa di filtri, `.nomedia`, `.amphion-*` e Google Docs;
 /// - isolamento delle collisioni remote (duplicati e case-insensitive);
 /// - correlazione rename/spostamento per `driveFileId`;
 /// - confronto MD5 o dimensione + tolleranza FAT32 (no echo);
