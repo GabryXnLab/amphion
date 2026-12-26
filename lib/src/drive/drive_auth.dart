@@ -21,12 +21,10 @@ class DriveAuth {
   DriveAuth({
     GoogleSignInPlatform? platform,
     DateTime Function()? clock,
-    Duration tokenLifetime = const Duration(minutes: 45),
-    String? serverClientId,
+    this._tokenLifetime = const Duration(minutes: 45),
+    this._serverClientId,
   })  : _platform = platform ?? GoogleSignInPlatform.instance,
-        _clock = clock ?? DateTime.now,
-        _tokenLifetime = tokenLifetime,
-        _serverClientId = serverClientId;
+        _clock = clock ?? DateTime.now;
 
   final GoogleSignInPlatform _platform;
   final DateTime Function() _clock;

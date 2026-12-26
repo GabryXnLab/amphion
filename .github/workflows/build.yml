@@ -22,6 +22,12 @@ on:
         required: false
       ANDROID_KEY_PASSWORD:
         required: false
+      BACKEND_URL:
+        required: false
+      BACKEND_ANON_KEY:
+        required: false
+      GOOGLE_SERVER_CLIENT_ID:
+        required: false
 
 permissions:
   contents: read
@@ -54,6 +60,10 @@ jobs:
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      DART_DEFINES: >-
+        ${{ secrets.BACKEND_URL != '' && format('BACKEND_URL={0}', secrets.BACKEND_URL) || '' }}
+        ${{ secrets.BACKEND_ANON_KEY != '' && format('BACKEND_ANON_KEY={0}', secrets.BACKEND_ANON_KEY) || '' }}
+        ${{ secrets.GOOGLE_SERVER_CLIENT_ID != '' && format('GOOGLE_SERVER_CLIENT_ID={0}', secrets.GOOGLE_SERVER_CLIENT_ID) || '' }}
 
   android-universal:
     name: APK universale
@@ -78,3 +88,7 @@ jobs:
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      DART_DEFINES: >-
+        ${{ secrets.BACKEND_URL != '' && format('BACKEND_URL={0}', secrets.BACKEND_URL) || '' }}
+        ${{ secrets.BACKEND_ANON_KEY != '' && format('BACKEND_ANON_KEY={0}', secrets.BACKEND_ANON_KEY) || '' }}
+        ${{ secrets.GOOGLE_SERVER_CLIENT_ID != '' && format('GOOGLE_SERVER_CLIENT_ID={0}', secrets.GOOGLE_SERVER_CLIENT_ID) || '' }}

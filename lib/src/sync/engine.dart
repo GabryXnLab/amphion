@@ -16,20 +16,14 @@ import 'planner.dart';
 /// gestione conflitti, persistenza DB e protezioni anti-perdita dati.
 class SyncEngine {
   SyncEngine({
-    required AmphionDatabase db,
-    required LocalFs localFs,
-    required RemoteFs Function(SyncPairConfig pair) remoteFactory,
-    required SyncLock lock,
-    Future<NetworkState> Function()? networkStateProvider,
-    Future<bool> Function()? storagePermissionCheck,
+    required this._db,
+    required this._localFs,
+    required this._remoteFactory,
+    required this._lock,
+    this._networkStateProvider,
+    this._storagePermissionCheck,
     DateTime Function()? clock,
-  })  : _db = db,
-        _localFs = localFs,
-        _remoteFactory = remoteFactory,
-        _lock = lock,
-        _networkStateProvider = networkStateProvider,
-        _storagePermissionCheck = storagePermissionCheck,
-        _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? DateTime.now;
 
   final AmphionDatabase _db;
   final LocalFs _localFs;

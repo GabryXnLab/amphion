@@ -21,7 +21,7 @@ import 'drive_models.dart';
 /// Client REST verso le API v3 di Google Drive.
 class DriveClient {
   DriveClient({
-    required DriveTokenProvider tokenProvider,
+    required this._tokenProvider,
     this.baseUrl = 'https://www.googleapis.com',
     this.uploadBaseUrl = 'https://www.googleapis.com',
     this.requestTimeout = const Duration(seconds: 30),
@@ -37,7 +37,6 @@ class DriveClient {
               resumableChunkSize % chunkGranularityBytes == 0,
           'resumableChunkSize deve essere un multiplo positivo di 256 KiB',
         ),
-        _tokenProvider = tokenProvider,
         _resumableChunkSize = resumableChunkSize,
         _random = random ?? Random(),
         _http = httpClient ?? HttpClient() {
@@ -120,7 +119,7 @@ class DriveClient {
         'pageSize': '1000',
         'supportsAllDrives': 'true',
         'includeItemsFromAllDrives': 'true',
-        if (pageToken != null) 'pageToken': pageToken,
+        'pageToken': ?pageToken,
       };
       final response = await _send(
         'GET',
@@ -643,7 +642,7 @@ class DriveClient {
         'removeParents': removeParentId,
     };
     final body = <String, Object?>{
-      if (newName != null) 'name': newName,
+      'name': ?newName,
     };
     final payload = utf8.encode(jsonEncode(body));
     final response = await _send(

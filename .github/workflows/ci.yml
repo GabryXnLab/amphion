@@ -45,6 +45,12 @@ on:
         required: false
       ANDROID_KEY_PASSWORD:
         required: false
+      BACKEND_URL:
+        required: false
+      BACKEND_ANON_KEY:
+        required: false
+      GOOGLE_SERVER_CLIENT_ID:
+        required: false
 
 permissions:
   contents: read
@@ -91,6 +97,9 @@ jobs:
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      BACKEND_URL: ${{ secrets.BACKEND_URL }}
+      BACKEND_ANON_KEY: ${{ secrets.BACKEND_ANON_KEY }}
+      GOOGLE_SERVER_CLIENT_ID: ${{ secrets.GOOGLE_SERVER_CLIENT_ID }}
       BUILD_MODE: ${{ inputs.build_mode || 'release' }}
       SPLIT_PER_ABI: ${{ inputs.split_per_abi && 'true' || '' }}
     steps:
@@ -120,7 +129,14 @@ jobs:
             } > android/key.properties
           fi
       - run: flutter pub get
-      - run: flutter build apk --"$BUILD_MODE" ${SPLIT_PER_ABI:+--split-per-abi}
+      - name: Build APK
+        run: |
+          ARGS=("--$BUILD_MODE")
+          if [ -n "$SPLIT_PER_ABI" ]; then ARGS+=(--split-per-abi); fi
+          if [ -n "$BACKEND_URL" ]; then ARGS+=("--dart-define=BACKEND_URL=$BACKEND_URL"); fi
+          if [ -n "$BACKEND_ANON_KEY" ]; then ARGS+=("--dart-define=BACKEND_ANON_KEY=$BACKEND_ANON_KEY"); fi
+          if [ -n "$GOOGLE_SERVER_CLIENT_ID" ]; then ARGS+=("--dart-define=GOOGLE_SERVER_CLIENT_ID=$GOOGLE_SERVER_CLIENT_ID"); fi
+          flutter build apk "${ARGS[@]}"
       - name: Impronta della firma
         run: |
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)

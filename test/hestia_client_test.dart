@@ -290,6 +290,29 @@ void main() {
       );
     });
 
+    test('42501 mappa a HestiaErrorKind.other (accesso negato RLS)', () async {
+      server.listen((request) async {
+        await _sendJson(request.response, HttpStatus.forbidden, {
+          'code': '42501',
+        });
+      });
+
+      expect(
+        () => client.listDeviceRoutines(accessToken: 'acc-login'),
+        throwsA(
+          isA<HestiaException>()
+              .having((e) => e.kind, 'kind', HestiaErrorKind.other)
+              .having((e) => e.code, 'code', '42501')
+              .having((e) => e.isUnavailable, 'isUnavailable', isFalse)
+              .having(
+                (e) => e.message,
+                'message',
+                contains('Accesso negato'),
+              ),
+        ),
+      );
+    });
+
     test('401 mappa a HestiaErrorKind.signedOut', () async {
       server.listen((request) async {
         await _sendJson(request.response, HttpStatus.unauthorized, {

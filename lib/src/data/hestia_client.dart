@@ -53,7 +53,7 @@ enum HestiaErrorKind {
   /// Rete assente, DNS fallito, connessione rifiutata o timeout.
   offline,
 
-  /// Endpoint/tabella non ancora disponibile (`PGRST205`, `42P01`, `42501`, 404).
+  /// Endpoint/tabella non ancora disponibile (`PGRST205`, `42P01`, 404).
   unavailable,
 
   /// Sessione scaduta o non autorizzata (HTTP 401).
@@ -691,7 +691,6 @@ class HestiaClient {
 
     if (code == 'PGRST205' ||
         code == '42P01' ||
-        code == '42501' ||
         (isRest && status == HttpStatus.notFound)) {
       return HestiaException(
         kind: HestiaErrorKind.unavailable,
@@ -699,6 +698,16 @@ class HestiaClient {
         code: code,
         message: message ??
             'Tabella delle routine non disponibile su Hestia ($code).',
+      );
+    }
+
+    if (code == '42501') {
+      return HestiaException(
+        kind: HestiaErrorKind.other,
+        statusCode: status,
+        code: code,
+        message: message ??
+            'Accesso negato alle routine su Hestia (permesso RLS rifiutato, $code).',
       );
     }
 
