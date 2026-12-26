@@ -88,6 +88,7 @@ jobs:
       # Il debug.keystore di nexus-core: sui runner GitHub firma l'APK come sul self-hosted,
       # così si installa sopra l'app e Google Sign-In ne riconosce l'impronta.
       ANDROID_DEBUG_KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+      METRON_TOKEN: ${{ secrets.METRON_TOKEN }}
       # Configurazione opzionale del backend e di Google Sign-In (mai valori hardcoded).
       DART_DEFINES: >-
         ${{ secrets.BACKEND_URL != '' && format('BACKEND_URL={0}', secrets.BACKEND_URL) || '' }}

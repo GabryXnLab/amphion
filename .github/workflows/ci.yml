@@ -76,6 +76,13 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - name: Configura accesso a metron (se presente)
+        env:
+          METRON_TOKEN: ${{ secrets.METRON_TOKEN }}
+        run: |
+          if [ -n "${METRON_TOKEN:-}" ]; then
+            git config --global url."https://x-access-token:${METRON_TOKEN}@github.com/GabryXnLab/metron".insteadOf "https://github.com/GabryXnLab/metron"
+          fi
       - run: flutter pub get
       # Verifica che il codice generato da Drift/build_runner sia committato e allineato.
       - name: Codice generato allineato
@@ -127,6 +134,13 @@ jobs:
               echo "keyAlias=${ANDROID_KEY_ALIAS:-androiddebugkey}"
               echo "keyPassword=${ANDROID_KEY_PASSWORD:-${ANDROID_KEYSTORE_PASSWORD:-android}}"
             } > android/key.properties
+          fi
+      - name: Configura accesso a metron (se presente)
+        env:
+          METRON_TOKEN: ${{ secrets.METRON_TOKEN }}
+        run: |
+          if [ -n "${METRON_TOKEN:-}" ]; then
+            git config --global url."https://x-access-token:${METRON_TOKEN}@github.com/GabryXnLab/metron".insteadOf "https://github.com/GabryXnLab/metron"
           fi
       - run: flutter pub get
       - name: Build APK
