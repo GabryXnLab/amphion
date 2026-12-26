@@ -1,6 +1,5 @@
 package dev.local.amphion
 
-import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -138,8 +137,6 @@ class SyncWorker(context: Context, parameters: WorkerParameters) :
         return try {
             setForegroundAsync(buildForegroundInfo(DEFAULT_TITLE, DEFAULT_TEXT, 0, 0)).get()
             true
-        } catch (_: ForegroundServiceStartNotAllowedException) {
-            false
         } catch (_: Throwable) {
             false
         }
@@ -180,7 +177,9 @@ class SyncWorker(context: Context, parameters: WorkerParameters) :
         total: Int,
     ): Notification {
         val manager = applicationContext.getSystemService(NotificationManager::class.java)
-        ensureNotificationChannel(manager)
+        if (manager != null) {
+            ensureNotificationChannel(manager)
+        }
         val cancelIntent = Intent(ACTION_CANCEL).setPackage(applicationContext.packageName)
         val cancelPending = PendingIntent.getBroadcast(
             applicationContext,

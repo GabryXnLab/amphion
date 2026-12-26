@@ -163,7 +163,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
   Future<void> _hestiaSignInWithGoogle() async {
     setState(() => _hestiaBusy = true);
     try {
-      await GoogleSignIn.instance.initialize();
+      const serverClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+      await GoogleSignIn.instance.initialize(
+        serverClientId: serverClientId.isEmpty ? null : serverClientId,
+      );
       final account = await GoogleSignIn.instance.authenticate();
       final idToken = account.authentication.idToken;
       if (idToken == null || idToken.isEmpty) {

@@ -38,8 +38,14 @@ final syncLockProvider = Provider<SyncLock>((ref) {
   return SyncLock(Directory(p.join(Directory.systemTemp.path, 'amphion-locks')));
 });
 
+const String _googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+
 /// Provider dell'autenticatore Google Drive v7.
-final driveAuthProvider = Provider<DriveAuth>((ref) => DriveAuth());
+final driveAuthProvider = Provider<DriveAuth>(
+  (ref) => DriveAuth(
+    serverClientId: _googleServerClientId.isEmpty ? null : _googleServerClientId,
+  ),
+);
 
 /// Provider del motore di sincronizzazione collegato a DB, FS, lock e Drive.
 final syncEngineProvider = Provider<SyncEngine>((ref) {
